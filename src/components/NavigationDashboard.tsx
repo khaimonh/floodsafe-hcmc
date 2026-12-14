@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { FloodDepthGauge } from "@/components/FloodDepthGauge";
+import { FloodChatWidget } from "@/components/FloodChatWidget";
 import { HCMC_STREETS, type HcmcStreetHotspot } from "@/data/hcmcFloodData";
 import {
   COMMUTE_PRESETS,
@@ -973,10 +974,10 @@ export function NavigationDashboard() {
           onSelectParkingLot={handleFocusParkingLot}
         />
 
-        {/* Compact Floating Bottom-Right Daylight Legend */}
+        {/* Compact Floating Bottom-Left Daylight Legend */}
         <div
           aria-label="Map route and flood legend"
-          className="pointer-events-auto absolute bottom-7 right-3 z-[1010] rounded-[3px] border border-[var(--rule-strong)] bg-[var(--paper-sheet)]/95 px-3 py-2 text-[11px] text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(16,42,67,0.14)]"
+          className="pointer-events-auto absolute bottom-7 left-3 right-[66px] sm:right-auto z-[1010] rounded-[3px] border border-[var(--rule-strong)] bg-[var(--paper-sheet)]/95 px-3 py-2 text-[11px] text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(16,42,67,0.14)]"
         >
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
             <span className="inline-flex items-center gap-1.5">
@@ -1022,6 +1023,8 @@ export function NavigationDashboard() {
             </span>
           </div>
         </div>
+
+        <FloodChatWidget positionClassName="bottom-7 right-3 z-[1025]" />
       </section>
     </div>
   );

@@ -27,6 +27,7 @@ import {
   type TimeHorizonHours,
 } from "@/data/hcmcFloodData";
 import { FloodDepthGauge } from "./FloodDepthGauge";
+import { FloodChatWidget } from "./FloodChatWidget";
 import { ForecastTimelineChart } from "./ForecastTimelineChart";
 
 const ForecastMap = dynamic(
@@ -364,7 +365,7 @@ export function ForecastDashboard() {
           {/* Bottom Floating Driver Simulator & Legend Strip */}
           <section
             aria-label="Driver simulator and severity legend"
-            className="absolute bottom-7 left-2.5 right-2.5 z-[1010] bg-[var(--paper-sheet)]/95 border border-[var(--rule-strong)] rounded-[3px]"
+            className="absolute bottom-7 left-2.5 right-[62px] z-[1010] bg-[var(--paper-sheet)]/95 border border-[var(--rule-strong)] rounded-[3px]"
           >
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-2.5 py-1.5">
             {/* 4-Tier Severity Key */}
@@ -526,6 +527,11 @@ export function ForecastDashboard() {
             </div>
           ) : null}
           </section>
+
+          <FloodChatWidget
+            onSelectStreet={handleSelectFromList}
+            positionClassName="bottom-7 right-2.5 z-[1025]"
+          />
         </div>
 
         {/* Mobile Driver Simulator Strip docked below map so map stays clear on phones */}

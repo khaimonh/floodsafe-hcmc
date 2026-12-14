@@ -58,10 +58,10 @@ const HCMC_BASEMAP_STYLE: maplibregl.StyleSpecification = {
   version: 8,
   name: "FloodSafe HCMC Topo Light",
   light: {
-    anchor: "viewport",
-    color: "#ffffff",
-    intensity: 0.36,
-    position: [1.4, 190, 42],
+    anchor: "map",
+    color: "#fcfaf5",
+    intensity: 0.56,
+    position: [1.5, 210, 36],
   },
   sources: {
     "esri-topo": {
@@ -262,8 +262,8 @@ function WebGLFallbackView({
                 fill="none"
                 stroke={color}
                 strokeWidth={isSelected ? 7 : 4.5}
-                strokeLinecap="square"
-                strokeLinejoin="miter"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 opacity={isSelected ? 0.95 : 0.65}
               />
               <rect
@@ -461,6 +461,74 @@ export function Hotspot3DMap({
         currentSelectedId
       );
 
+      mapInstance.addSource("hotspot-basins", {
+        type: "geojson",
+        data: initialGeo.basins,
+      });
+
+      mapInstance.addLayer({
+        id: "hotspot-basins-fill",
+        type: "fill",
+        source: "hotspot-basins",
+        paint: {
+          "fill-color": ["get", "color"],
+          "fill-opacity": [
+            "case",
+            ["boolean", ["get", "isSelected"], false],
+            0.2,
+            0.1,
+          ],
+        },
+      });
+
+      mapInstance.addLayer({
+        id: "hotspot-basins-outline",
+        type: "line",
+        source: "hotspot-basins",
+        paint: {
+          "line-color": ["get", "color"],
+          "line-width": [
+            "case",
+            ["boolean", ["get", "isSelected"], false],
+            1.6,
+            1,
+          ],
+          "line-opacity": [
+            "case",
+            ["boolean", ["get", "isSelected"], false],
+            0.65,
+            0.35,
+          ],
+          "line-dasharray": [3, 2],
+        },
+      });
+
+      mapInstance.addSource("hotspot-selection-rings", {
+        type: "geojson",
+        data: initialGeo.selectionRings,
+      });
+
+      mapInstance.addLayer({
+        id: "hotspot-selection-ring-fill",
+        type: "fill",
+        source: "hotspot-selection-rings",
+        paint: {
+          "fill-color": "#102a43",
+          "fill-opacity": 0.08,
+        },
+      });
+
+      mapInstance.addLayer({
+        id: "hotspot-selection-ring-line",
+        type: "line",
+        source: "hotspot-selection-rings",
+        paint: {
+          "line-color": "#102a43",
+          "line-width": 2.4,
+          "line-opacity": 0.9,
+        },
+      });
+
       mapInstance.addSource("hotspot-corridors", {
         type: "geojson",
         data: initialGeo.corridors,
@@ -473,8 +541,11 @@ export function Hotspot3DMap({
         paint: {
           "fill-extrusion-color": ["get", "color"],
           "fill-extrusion-height": ["get", "heightMeters"],
-          "fill-extrusion-base": 0,
-          "fill-extrusion-opacity": 0.62,
+          "fill-extrusion-base": ["get", "baseMeters"],
+          "fill-extrusion-opacity": 0.78,
+          "fill-extrusion-vertical-gradient": true,
+          "fill-extrusion-height-transition": { duration: 420 },
+          "fill-extrusion-color-transition": { duration: 280 },
         },
       });
 
@@ -490,15 +561,19 @@ export function Hotspot3DMap({
         paint: {
           "fill-extrusion-color": ["get", "color"],
           "fill-extrusion-height": ["get", "heightMeters"],
-          "fill-extrusion-base": 0,
-          "fill-extrusion-opacity": 0.94,
+          "fill-extrusion-base": ["get", "baseMeters"],
+          "fill-extrusion-opacity": 0.96,
           "fill-extrusion-vertical-gradient": true,
+          "fill-extrusion-height-transition": { duration: 420 },
+          "fill-extrusion-base-transition": { duration: 420 },
+          "fill-extrusion-color-transition": { duration: 280 },
         },
       });
 
-      // Bind pillars before corridors so overlapping pillar clicks win
+      // Bind pillars before corridors and basins so overlapping pillar clicks win
       mapInstance.on("click", "hotspot-pillars-layer", handleLayerClick);
       mapInstance.on("click", "hotspot-corridors-layer", handleLayerClick);
+      mapInstance.on("click", "hotspot-basins-fill", handleLayerClick);
       mapInstance.on("mouseenter", "hotspot-pillars-layer", setPointerCursor);
       mapInstance.on("mouseleave", "hotspot-pillars-layer", clearPointerCursor);
       mapInstance.on("mouseenter", "hotspot-corridors-layer", setPointerCursor);
@@ -507,10 +582,13 @@ export function Hotspot3DMap({
         "hotspot-corridors-layer",
         clearPointerCursor
       );
+      mapInstance.on("mouseenter", "hotspot-basins-fill", setPointerCursor);
+      mapInstance.on("mouseleave", "hotspot-basins-fill", clearPointerCursor);
 
       // HTML survey pins replace glyph-dependent symbol layers
       for (const street of HCMC_STREETS) {
         const wrapper = document.createElement("div");
+        wrapper.className = "flex flex-col items-center";
 
         const button = document.createElement("button");
         button.type = "button";
@@ -522,10 +600,15 @@ export function Hotspot3DMap({
         const valueSpan = document.createElement("span");
         valueSpan.className = "font-mono font-semibold tabular-nums";
 
+        const stem = document.createElement("span");
+        stem.className =
+          "block w-px h-2.5 bg-[#102a43]/70 pointer-events-none";
+
         button.appendChild(dot);
         button.appendChild(nameSpan);
         button.appendChild(valueSpan);
         wrapper.appendChild(button);
+        wrapper.appendChild(stem);
 
         button.addEventListener("click", (evt) => {
           evt.stopPropagation();
@@ -535,7 +618,7 @@ export function Hotspot3DMap({
         const marker = new maplibregl.Marker({
           element: wrapper,
           anchor: "bottom",
-          offset: [0, -10],
+          offset: [0, -14],
         })
           .setLngLat(toLngLat(street.center))
           .addTo(mapInstance);
@@ -592,6 +675,14 @@ export function Hotspot3DMap({
     if (!map || !isLoadedRef.current) return;
 
     const geo = buildHotspotExtrusionGeoJson(metric, season, selectedStreetId);
+    const basinsSource = map.getSource("hotspot-basins");
+    if (basinsSource instanceof maplibregl.GeoJSONSource) {
+      basinsSource.setData(geo.basins);
+    }
+    const selectionRingsSource = map.getSource("hotspot-selection-rings");
+    if (selectionRingsSource instanceof maplibregl.GeoJSONSource) {
+      selectionRingsSource.setData(geo.selectionRings);
+    }
     const corridorsSource = map.getSource("hotspot-corridors");
     if (corridorsSource instanceof maplibregl.GeoJSONSource) {
       corridorsSource.setData(geo.corridors);

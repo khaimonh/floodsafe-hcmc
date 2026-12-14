@@ -26,6 +26,7 @@ import {
   type RiskLevel,
 } from "@/data/hcmcFloodData";
 import { FloodDepthGauge } from "./FloodDepthGauge";
+import { FloodChatWidget } from "./FloodChatWidget";
 import type { StreetFlyTarget } from "./Hotspot3DMap";
 
 const Hotspot3DMap = dynamic(
@@ -457,7 +458,7 @@ export function Hotspot3DDashboard() {
         </div>
 
         {/* Bottom floating Camera & Tilt Dock */}
-        <div className="pointer-events-none absolute bottom-7 left-2.5 right-2.5 lg:right-auto lg:max-w-[calc(100%-24px)] z-30">
+        <div className="pointer-events-none absolute bottom-7 left-2.5 right-[62px] lg:right-auto lg:max-w-[calc(100%-78px)] z-30">
           <div className="pointer-events-auto inline-flex max-w-full flex-col bg-[var(--paper-sheet)]/95 border border-[var(--rule-strong)] rounded-[3px]">
             {dockCollapsed ? (
               <div className="flex items-center gap-2 px-2.5 py-1.5">
@@ -581,6 +582,18 @@ export function Hotspot3DDashboard() {
             )}
           </div>
         </div>
+
+        <FloodChatWidget
+          onSelectStreet={(streetId) => {
+            const matched = HCMC_STREETS.find((s) => s.id === streetId);
+            if (matched) {
+              handleRankedStreetClick(matched);
+            } else {
+              setSelectedStreetId(streetId);
+            }
+          }}
+          positionClassName="bottom-7 right-2.5 z-40"
+        />
       </section>
 
       {/* Right: Docked Inspector partitioned by 1px hairline rules */}
