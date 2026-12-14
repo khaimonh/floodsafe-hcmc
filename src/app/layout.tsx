@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Chivo_Mono, Work_Sans } from "next/font/google";
 import "./globals.css";
 import { AppHeader } from "@/components/AppHeader";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const workSans = Work_Sans({
+  variable: "--font-work-sans",
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const chivoMono = Chivo_Mono({
+  variable: "--font-chivo-mono",
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "FloodSafe HCMC | AI Flood Prediction & Flood-Aware Navigation",
+  title: "FloodSafe HCMC | AI Flood Forecast & Flood-Aware Navigation",
   description:
-    "Interactive Ho Chi Minh City smart-city prototype combining hyperlocal AI flood forecasting, 3D hotspot mapping, and flood-aware motorbike navigation.",
+    "Ho Chi Minh City operational flood prototype uniting hyperlocal street depth forecasting, 3D hotspot mapping, and flood-aware motorbike navigation.",
 };
 
 export default function RootLayout({
@@ -29,11 +29,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${workSans.variable} ${chivoMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <body className="min-h-full flex flex-col bg-[var(--paper-ground)] text-[var(--ink-primary)]">
         <AppHeader />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main className="flex-1 flex flex-col min-h-0">{children}</main>
       </body>
     </html>
   );

@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T08:05:00Z",
+  "title": "Design System: FloodSafe HCMC",
+  "extensions": {
+    "colorMeta": {
+      "shell-indigo": {
+        "role": "primary",
+        "displayName": "Shell Indigo",
+        "canonical": "oklch(27.8% 0.056 250)",
+        "tonalRamp": [
+          "oklch(15% 0.021 250)",
+          "oklch(26% 0.035 250)",
+          "oklch(38% 0.047 250)",
+          "oklch(50% 0.055 250)",
+          "oklch(62% 0.054 250)",
+          "oklch(74% 0.045 250)",
+          "oklch(85% 0.034 250)",
+          "oklch(95% 0.021 250)"
+        ]
+      },
+      "shell-indigo-hover": {
+        "role": "primary",
+        "displayName": "Shell Indigo Hover",
+        "canonical": "oklch(35.1% 0.067 248)",
+        "tonalRamp": [
+          "oklch(15% 0.026 248)",
+          "oklch(26% 0.042 248)",
+          "oklch(38% 0.056 248)",
+          "oklch(50% 0.065 248)",
+          "oklch(62% 0.064 248)",
+          "oklch(74% 0.054 248)",
+          "oklch(85% 0.040 248)",
+          "oklch(95% 0.026 248)"
+        ]
+      },
+      "shell-indigo-subtle": {
+        "role": "primary",
+        "displayName": "Shell Indigo Subtle",
+        "canonical": "oklch(40.2% 0.074 248)",
+        "tonalRamp": [
+          "oklch(15% 0.028 248)",
+          "oklch(26% 0.046 248)",
+          "oklch(38% 0.061 248)",
+          "oklch(50% 0.072 248)",
+          "oklch(62% 0.071 248)",
+          "oklch(74% 0.059 248)",
+          "oklch(85% 0.044 248)",
+          "oklch(95% 0.028 248)"
+        ]
+      },
+      "shell-ink": {
+        "role": "primary",
+        "displayName": "Shell Ink",
+        "canonical": "oklch(96.7% 0.011 90)",
+        "tonalRamp": [
+          "oklch(15% 0.004 90)",
+          "oklch(26% 0.007 90)",
+          "oklch(38% 0.009 90)",
+          "oklch(50% 0.011 90)",
+          "oklch(62% 0.011 90)",
+          "oklch(74% 0.009 90)",
+          "oklch(85% 0.007 90)",
+          "oklch(95% 0.004 90)"
+        ]
+      },
+      "shell-muted": {
+        "role": "primary",
+        "displayName": "Shell Muted",
+        "canonical": "oklch(78.3% 0.038 248)",
+        "tonalRamp": [
+          "oklch(15% 0.014 248)",
+          "oklch(26% 0.023 248)",
+          "oklch(38% 0.031 248)",
+          "oklch(50% 0.037 248)",
+          "oklch(62% 0.036 248)",
+          "oklch(74% 0.030 248)",
+          "oklch(85% 0.023 248)",
+          "oklch(95% 0.014 248)"
+        ]
+      },
+      "paper-ground": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "oklch(95.9% 0.013 87)",
+        "tonalRamp": [
+          "oklch(15% 0.005 87)",
+          "oklch(26% 0.008 87)",
+          "oklch(38% 0.011 87)",
+          "oklch(50% 0.012 87)",
+          "oklch(62% 0.012 87)",
+          "oklch(74% 0.010 87)",
+          "oklch(85% 0.008 87)",
+          "oklch(95% 0.005 87)"
+        ]
+      },
+      "paper-sheet": {
+        "role": "neutral",
+        "displayName": "Paper Sheet",
+        "canonical": "oklch(98.5% 0.007 89)",
+        "tonalRamp": [
+          "oklch(15% 0.003 89)",
+          "oklch(26% 0.004 89)",
+          "oklch(38% 0.006 89)",
+          "oklch(50% 0.007 89)",
+          "oklch(62% 0.007 89)",
+          "oklch(74% 0.006 89)",
+          "oklch(85% 0.004 89)",
+          "oklch(95% 0.003 89)"
+        ]
+      },
+      "paper-recessed": {
+        "role": "neutral",
+        "displayName": "Paper Recessed",
+        "canonical": "oklch(92.3% 0.019 86)",
+        "tonalRamp": [
+          "oklch(15% 0.007 86)",
+          "oklch(26% 0.011 86)",
+          "oklch(38% 0.015 86)",
+          "oklch(50% 0.018 86)",
+          "oklch(62% 0.018 86)",
+          "oklch(74% 0.015 86)",
+          "oklch(85% 0.011 86)",
+          "oklch(95% 0.007 86)"
+        ]
+      },
+      "rule-hairline": {
+        "role": "neutral",
+        "displayName": "Rule Hairline",
+        "canonical": "oklch(84.4% 0.026 85)",
+        "tonalRamp": [
+          "oklch(15% 0.010 85)",
+          "oklch(26% 0.016 85)",
+          "oklch(38% 0.022 85)",
+          "oklch(50% 0.026 85)",
+          "oklch(62% 0.025 85)",
+          "oklch(74% 0.021 85)",
+          "oklch(85% 0.016 85)",
+          "oklch(95% 0.010 85)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "oklch(66.7% 0.031 83)",
+        "tonalRamp": [
+          "oklch(15% 0.012 83)",
+          "oklch(26% 0.019 83)",
+          "oklch(38% 0.026 83)",
+          "oklch(50% 0.031 83)",
+          "oklch(62% 0.030 83)",
+          "oklch(74% 0.025 83)",
+          "oklch(85% 0.019 83)",
+          "oklch(95% 0.012 83)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary",
+        "canonical": "oklch(22.2% 0.020 249)",
+        "tonalRamp": [
+          "oklch(15% 0.007 249)",
+          "oklch(26% 0.012 249)",
+          "oklch(38% 0.016 249)",
+          "oklch(50% 0.019 249)",
+          "oklch(62% 0.019 249)",
+          "oklch(74% 0.016 249)",
+          "oklch(85% 0.012 249)",
+          "oklch(95% 0.007 249)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "oklch(40.2% 0.028 247)",
+        "tonalRamp": [
+          "oklch(15% 0.011 247)",
+          "oklch(26% 0.018 247)",
+          "oklch(38% 0.024 247)",
+          "oklch(50% 0.028 247)",
+          "oklch(62% 0.027 247)",
+          "oklch(74% 0.023 247)",
+          "oklch(85% 0.017 247)",
+          "oklch(95% 0.011 247)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "oklch(44.6% 0.037 257)",
+        "tonalRamp": [
+          "oklch(15% 0.014 257)",
+          "oklch(26% 0.023 257)",
+          "oklch(38% 0.031 257)",
+          "oklch(50% 0.036 257)",
+          "oklch(62% 0.036 257)",
+          "oklch(74% 0.030 257)",
+          "oklch(85% 0.022 257)",
+          "oklch(95% 0.014 257)"
+        ]
+      },
+      "tide-blue": {
+        "role": "secondary",
+        "displayName": "Tide Blue",
+        "canonical": "oklch(45.2% 0.109 248)",
+        "tonalRamp": [
+          "oklch(15% 0.042 248)",
+          "oklch(26% 0.067 248)",
+          "oklch(38% 0.090 248)",
+          "oklch(50% 0.106 248)",
+          "oklch(62% 0.104 248)",
+          "oklch(74% 0.087 248)",
+          "oklch(85% 0.065 248)",
+          "oklch(95% 0.042 248)"
+        ]
+      },
+      "tide-blue-bg": {
+        "role": "secondary",
+        "displayName": "Tide Blue Tint",
+        "canonical": "oklch(94.7% 0.017 242)",
+        "tonalRamp": [
+          "oklch(15% 0.006 242)",
+          "oklch(26% 0.010 242)",
+          "oklch(38% 0.014 242)",
+          "oklch(50% 0.016 242)",
+          "oklch(62% 0.016 242)",
+          "oklch(74% 0.013 242)",
+          "oklch(85% 0.010 242)",
+          "oklch(95% 0.006 242)"
+        ]
+      },
+      "tide-blue-border": {
+        "role": "secondary",
+        "displayName": "Tide Blue Border",
+        "canonical": "oklch(79.1% 0.059 244)",
+        "tonalRamp": [
+          "oklch(15% 0.023 244)",
+          "oklch(26% 0.037 244)",
+          "oklch(38% 0.049 244)",
+          "oklch(50% 0.058 244)",
+          "oklch(62% 0.057 244)",
+          "oklch(74% 0.047 244)",
+          "oklch(85% 0.036 244)",
+          "oklch(95% 0.023 244)"
+        ]
+      },
+      "risk-safe": {
+        "role": "semantic",
+        "displayName": "Risk Safe (<10 cm)",
+        "canonical": "oklch(43.5% 0.073 186)",
+        "tonalRamp": [
+          "oklch(15% 0.028 186)",
+          "oklch(26% 0.045 186)",
+          "oklch(38% 0.061 186)",
+          "oklch(50% 0.071 186)",
+          "oklch(62% 0.070 186)",
+          "oklch(74% 0.058 186)",
+          "oklch(85% 0.044 186)",
+          "oklch(95% 0.028 186)"
+        ]
+      },
+      "risk-safe-bg": {
+        "role": "semantic",
+        "displayName": "Risk Safe Background",
+        "canonical": "oklch(95.1% 0.018 184)",
+        "tonalRamp": [
+          "oklch(15% 0.007 184)",
+          "oklch(26% 0.011 184)",
+          "oklch(38% 0.015 184)",
+          "oklch(50% 0.018 184)",
+          "oklch(62% 0.018 184)",
+          "oklch(74% 0.015 184)",
+          "oklch(85% 0.011 184)",
+          "oklch(95% 0.007 184)"
+        ]
+      },
+      "risk-safe-border": {
+        "role": "semantic",
+        "displayName": "Risk Safe Border",
+        "canonical": "oklch(80.4% 0.074 185)",
+        "tonalRamp": [
+          "oklch(15% 0.028 185)",
+          "oklch(26% 0.046 185)",
+          "oklch(38% 0.062 185)",
+          "oklch(50% 0.072 185)",
+          "oklch(62% 0.071 185)",
+          "oklch(74% 0.059 185)",
+          "oklch(85% 0.044 185)",
+          "oklch(95% 0.028 185)"
+        ]
+      },
+      "risk-watch": {
+        "role": "semantic",
+        "displayName": "Risk Watch (10-19 cm)",
+        "canonical": "oklch(44.2% 0.104 59)",
+        "tonalRamp": [
+          "oklch(15% 0.040 59)",
+          "oklch(26% 0.064 59)",
+          "oklch(38% 0.087 59)",
+          "oklch(50% 0.102 59)",
+          "oklch(62% 0.100 59)",
+          "oklch(74% 0.083 59)",
+          "oklch(85% 0.062 59)",
+          "oklch(95% 0.040 59)"
+        ]
+      },
+      "risk-watch-bg": {
+        "role": "semantic",
+        "displayName": "Risk Watch Background",
+        "canonical": "oklch(95.9% 0.032 83)",
+        "tonalRamp": [
+          "oklch(15% 0.012 83)",
+          "oklch(26% 0.020 83)",
+          "oklch(38% 0.026 83)",
+          "oklch(50% 0.031 83)",
+          "oklch(62% 0.030 83)",
+          "oklch(74% 0.025 83)",
+          "oklch(85% 0.019 83)",
+          "oklch(95% 0.012 83)"
+        ]
+      },
+      "risk-watch-border": {
+        "role": "semantic",
+        "displayName": "Risk Watch Border",
+        "canonical": "oklch(82.0% 0.104 83)",
+        "tonalRamp": [
+          "oklch(15% 0.039 83)",
+          "oklch(26% 0.064 83)",
+          "oklch(38% 0.086 83)",
+          "oklch(50% 0.101 83)",
+          "oklch(62% 0.099 83)",
+          "oklch(74% 0.083 83)",
+          "oklch(85% 0.062 83)",
+          "oklch(95% 0.039 83)"
+        ]
+      },
+      "risk-warning": {
+        "role": "semantic",
+        "displayName": "Bike Risk (20-34 cm)",
+        "canonical": "oklch(48.1% 0.157 36)",
+        "tonalRamp": [
+          "oklch(15% 0.060 36)",
+          "oklch(26% 0.097 36)",
+          "oklch(38% 0.130 36)",
+          "oklch(50% 0.152 36)",
+          "oklch(62% 0.150 36)",
+          "oklch(74% 0.125 36)",
+          "oklch(85% 0.094 36)",
+          "oklch(95% 0.060 36)"
+        ]
+      },
+      "risk-warning-bg": {
+        "role": "semantic",
+        "displayName": "Bike Risk Background",
+        "canonical": "oklch(95.5% 0.021 44)",
+        "tonalRamp": [
+          "oklch(15% 0.008 44)",
+          "oklch(26% 0.013 44)",
+          "oklch(38% 0.017 44)",
+          "oklch(50% 0.020 44)",
+          "oklch(62% 0.020 44)",
+          "oklch(74% 0.017 44)",
+          "oklch(85% 0.012 44)",
+          "oklch(95% 0.008 44)"
+        ]
+      },
+      "risk-warning-border": {
+        "role": "semantic",
+        "displayName": "Bike Risk Border",
+        "canonical": "oklch(77.3% 0.098 41)",
+        "tonalRamp": [
+          "oklch(15% 0.037 41)",
+          "oklch(26% 0.060 41)",
+          "oklch(38% 0.081 41)",
+          "oklch(50% 0.095 41)",
+          "oklch(62% 0.093 41)",
+          "oklch(74% 0.078 41)",
+          "oklch(85% 0.058 41)",
+          "oklch(95% 0.037 41)"
+        ]
+      },
+      "risk-critical": {
+        "role": "semantic",
+        "displayName": "Risk Critical (35+ cm)",
+        "canonical": "oklch(46.7% 0.177 19)",
+        "tonalRamp": [
+          "oklch(15% 0.067 19)",
+          "oklch(26% 0.109 19)",
+          "oklch(38% 0.146 19)",
+          "oklch(50% 0.172 19)",
+          "oklch(62% 0.169 19)",
+          "oklch(74% 0.141 19)",
+          "oklch(85% 0.106 19)",
+          "oklch(95% 0.067 19)"
+        ]
+      },
+      "risk-critical-bg": {
+        "role": "semantic",
+        "displayName": "Risk Critical Background",
+        "canonical": "oklch(94.1% 0.025 5)",
+        "tonalRamp": [
+          "oklch(15% 0.009 5)",
+          "oklch(26% 0.015 5)",
+          "oklch(38% 0.020 5)",
+          "oklch(50% 0.024 5)",
+          "oklch(62% 0.023 5)",
+          "oklch(74% 0.020 5)",
+          "oklch(85% 0.015 5)",
+          "oklch(95% 0.009 5)"
+        ]
+      },
+      "risk-critical-border": {
+        "role": "semantic",
+        "displayName": "Risk Critical Border",
+        "canonical": "oklch(74.2% 0.105 7)",
+        "tonalRamp": [
+          "oklch(15% 0.040 7)",
+          "oklch(26% 0.065 7)",
+          "oklch(38% 0.087 7)",
+          "oklch(50% 0.102 7)",
+          "oklch(62% 0.100 7)",
+          "oklch(74% 0.083 7)",
+          "oklch(85% 0.063 7)",
+          "oklch(95% 0.040 7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (Telemetry Readout)",
+        "purpose": "Monumental Chivo Mono water depth and metric readouts (32px-36px, tabular-nums) anchored beside the calibrated FloodDepthGauge."
+      },
+      "headline": {
+        "displayName": "Headline (Corridor Title)",
+        "purpose": "Selected 3D hotspot corridor titles (19px Work Sans bold) inside the inspector rail."
+      },
+      "title": {
+        "displayName": "Title (Band Header)",
+        "purpose": "Inspector band headers, home alert title, and FloodSafe HCMC wordmark (15px Work Sans semibold; 14px in navigation ledgers)."
+      },
+      "body": {
+        "displayName": "Body (Operational Copy)",
+        "purpose": "Corridor impact prose, protection checklist rows, and turn-by-turn advisories (12px Work Sans; 13px-13.5px for primary action buttons and folio tabs)."
+      },
+      "label": {
+        "displayName": "Label (Tabular Instrument)",
+        "purpose": "Risk tier badges, onset countdowns, sensor IDs, HUD counters, and gauge scale ticks (10px-11.5px Chivo Mono tabular-nums)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-flat",
+        "value": "none",
+        "purpose": "Default flat elevation for all docked inspector bands, table rows, gauges, route comparison rows, and floating HUD strips."
+      },
+      {
+        "name": "map-control-crisp",
+        "value": "0 2px 8px rgba(16, 42, 67, 0.1)",
+        "purpose": "Restrained indigo-tinted shadow on Leaflet zoom stacks and MapLibre navigation groups over bright map tiles."
+      },
+      {
+        "name": "map-popup-crisp",
+        "value": "0 4px 12px rgba(16, 42, 67, 0.14)",
+        "purpose": "Compact indigo-tinted lift on Leaflet street and parking popups paired with 1px solid #9e937f borders."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-interactive",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Color and border transitions on tabs, segmented buttons, action triggers, and table rows."
+      },
+      {
+        "name": "transition-gauge",
+        "value": "200ms cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "Smooth vertical scaleY interpolation in FloodDepthGauge and width updates on driver attribution bars."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Global animation and transition collapse under @media (prefers-reduced-motion: reduce)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Indigo Folio Navigation Tab",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "48px River Indigo top datum bar with wordmark, folder-style active route tab opening onto #f5f1e8 paper, and simulated prototype chip.",
+      "html": "<header class=\"ds-folio-header\"><div class=\"ds-folio-inner\"><div class=\"ds-folio-left\"><a href=\"#\" class=\"ds-brand-link\"><span class=\"ds-brand-mark\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/></svg></span><span class=\"ds-brand-name\">FloodSafe HCMC</span></a><nav class=\"ds-folio-nav\" aria-label=\"Primary sections\"><a href=\"#\" aria-current=\"page\" class=\"ds-folio-tab ds-folio-tab-active\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"M16 14v6\"/><path d=\"M8 14v6\"/><path d=\"M12 16v6\"/></svg><span>AI Flood Forecast</span></a><a href=\"#\" class=\"ds-folio-tab\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/></svg><span>3D Hotspot Map</span></a></nav></div><span class=\"ds-proto-badge\">Simulated Prototype</span></div></header>",
+      "css": ".ds-folio-header { height: 48px; background: var(--shell-indigo, #102a43); color: var(--shell-ink, #f7f4ec); border-bottom: 1px solid #081726; font-family: 'Work Sans', ui-sans-serif, system-ui, sans-serif; } .ds-folio-inner { height: 100%; padding: 0 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; } .ds-folio-left { height: 100%; display: flex; align-items: flex-end; gap: 24px; } .ds-brand-link { display: inline-flex; align-items: center; gap: 8px; align-self: center; padding: 4px 8px 4px 0; border-radius: 3px; text-decoration: none; color: var(--shell-ink, #f7f4ec); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-brand-link:hover { background: var(--shell-indigo-hover, #1b3d5c); } .ds-brand-link:focus-visible { outline: 2px solid var(--shell-ink, #f7f4ec); outline-offset: 2px; } .ds-brand-mark { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 3px; background: var(--paper-sheet, #fcfaf5); color: var(--shell-indigo, #102a43); border: 1px solid var(--rule-strong, #9e937f); } .ds-brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; } .ds-folio-nav { display: flex; align-items: flex-end; gap: 4px; height: 100%; padding-top: 8px; } .ds-folio-tab { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; font-size: 13.5px; font-weight: 500; color: #d5e0eb; text-decoration: none; border-radius: 3px 3px 0 0; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-folio-tab:hover { background: var(--shell-indigo-hover, #1b3d5c); color: #ffffff; } .ds-folio-tab:focus-visible { outline: 2px solid var(--shell-ink, #f7f4ec); outline-offset: 2px; } .ds-folio-tab-active { background: var(--paper-ground, #f5f1e8); color: var(--ink-primary, #141c24); font-weight: 600; border-top: 1px solid var(--rule-strong, #9e937f); border-left: 1px solid var(--rule-strong, #9e937f); border-right: 1px solid var(--rule-strong, #9e937f); border-radius: 4px 4px 0 0; margin-bottom: -1px; } .ds-folio-tab-active:hover { background: var(--paper-ground, #f5f1e8); color: var(--ink-primary, #141c24); } .ds-proto-badge { align-self: center; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 2px; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 11.5px; font-variant-numeric: tabular-nums; background: var(--shell-indigo-hover, #1b3d5c); color: #d5e0eb; border: 1px solid var(--shell-indigo-subtle, #244b6e); white-space: nowrap; }"
+    },
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Isolated full-width Shell Indigo CTA linking directly from flood forecasts or hotspot profiles to flood-avoiding navigation.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg><span>Route around Huynh Tan Phat</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 1px solid #081726; border-radius: 3px; background: var(--shell-indigo, #102a43); color: var(--shell-ink, #f7f4ec); font-family: 'Work Sans', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: var(--shell-indigo-hover, #1b3d5c); } .ds-btn-primary:active { background: #081726; } .ds-btn-primary:focus-visible { outline: 2px solid var(--shell-indigo, #102a43); outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-item-active",
+      "description": "Single-choice horizon and corridor filter track bordered by a 1px hairline rule with solid Shell Indigo active fill.",
+      "html": "<div role=\"group\" aria-label=\"Forecast time horizon\" class=\"ds-seg-track\"><button type=\"button\" aria-pressed=\"false\" class=\"ds-seg-btn\">Now</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-seg-btn\">+1h</button><button type=\"button\" aria-pressed=\"true\" class=\"ds-seg-btn ds-seg-btn-active\">+2h</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-seg-btn\">+3h</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-seg-btn\">+6h</button></div>",
+      "css": ".ds-seg-track { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 2px; border: 1px solid var(--rule-hairline, #d4cbb9); background: var(--paper-ground, #f5f1e8); font-family: 'Chivo Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; } .ds-seg-btn { border: none; background: transparent; color: var(--ink-secondary, #3c4a57); font-family: inherit; font-size: 11.5px; font-weight: 500; line-height: 1; padding: 5px 8px; border-radius: 2px; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-seg-btn:hover { color: var(--ink-primary, #141c24); background: var(--paper-recessed, #ebe5d8); } .ds-seg-btn:focus-visible { outline: 2px solid var(--shell-indigo, #102a43); outline-offset: 1px; } .ds-seg-btn-active { background: var(--shell-indigo, #102a43); color: var(--shell-ink, #f7f4ec); font-weight: 600; } .ds-seg-btn-active:hover { background: var(--shell-indigo, #102a43); color: var(--shell-ink, #f7f4ec); }"
+    },
+    {
+      "name": "Calibrated Flood Depth Gauge",
+      "kind": "custom",
+      "refersTo": "flood-gauge-chamber",
+      "description": "Vertical 0-60 cm hydrological ruler with dashed threshold lines locked to 20 cm motorbike exhaust and 30 cm doorway limits.",
+      "html": "<div class=\"ds-gauge-wrap\" tabindex=\"0\" aria-label=\"Calibrated water depth gauge reading 39 centimeters\"><div class=\"ds-gauge-ticks\"><div class=\"ds-gauge-tick\"><span>60</span><span class=\"ds-tick-mark\"></span></div><div class=\"ds-gauge-tick\"><span>50</span><span class=\"ds-tick-mark\"></span></div><div class=\"ds-gauge-tick\"><span>40</span><span class=\"ds-tick-mark\"></span></div><div class=\"ds-gauge-tick ds-tick-door\"><span>30</span><span class=\"ds-tick-mark ds-tick-mark-door\"></span></div><div class=\"ds-gauge-tick ds-tick-bike\"><span>20</span><span class=\"ds-tick-mark ds-tick-mark-bike\"></span></div><div class=\"ds-gauge-tick\"><span>10</span><span class=\"ds-tick-mark\"></span></div><div class=\"ds-gauge-tick\"><span>0</span><span class=\"ds-tick-mark\"></span></div></div><div class=\"ds-gauge-chamber\"><div class=\"ds-threshold-line ds-threshold-door\" style=\"bottom:50%\"></div><div class=\"ds-threshold-line ds-threshold-bike\" style=\"bottom:33.333%\"></div><div class=\"ds-gauge-fill\" style=\"transform:scaleY(0.65)\"></div></div><div class=\"ds-gauge-callouts\"><div class=\"ds-callout ds-callout-door\" style=\"bottom:50%\"><span class=\"ds-callout-rule ds-callout-rule-door\"></span><span>30 cm Doorway</span></div><div class=\"ds-callout ds-callout-bike\" style=\"bottom:33.333%\"><span class=\"ds-callout-rule ds-callout-rule-bike\"></span><span>20 cm Exhaust</span></div><div class=\"ds-gauge-readout\"><span class=\"ds-readout-swatch\"></span><span>D7 Home: 39 cm</span></div></div></div>",
+      "css": ".ds-gauge-wrap { display: inline-flex; align-items: stretch; gap: 8px; padding: 6px; border-radius: 3px; background: var(--paper-sheet, #fcfaf5); border: 1px solid transparent; user-select: none; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-gauge-wrap:hover { border-color: var(--rule-hairline, #d4cbb9); } .ds-gauge-wrap:focus-visible { outline: 2px solid var(--shell-indigo, #102a43); outline-offset: 2px; } .ds-gauge-ticks { height: 160px; width: 32px; display: flex; flex-direction: column; justify-content: space-between; padding-right: 4px; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 10px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink-muted, #475569); } .ds-gauge-tick { display: flex; align-items: center; justify-content: flex-end; gap: 4px; } .ds-tick-door { font-weight: 600; color: var(--risk-critical, #a6132f); } .ds-tick-bike { font-weight: 600; color: var(--risk-warning, #a3300d); } .ds-tick-mark { display: inline-block; height: 1px; width: 6px; background: var(--rule-strong, #9e937f); } .ds-tick-mark-door { width: 8px; background: var(--risk-critical, #a6132f); } .ds-tick-mark-bike { width: 8px; background: var(--risk-warning, #a3300d); } .ds-gauge-chamber { position: relative; height: 160px; width: 44px; border-radius: 2px; border: 1px solid var(--rule-strong, #9e937f); background: var(--paper-recessed, #ebe5d8); overflow: hidden; display: flex; align-items: flex-end; padding: 2px 4px 0; } .ds-threshold-line { position: absolute; left: 0; right: 0; z-index: 2; border-top: 1px dashed; pointer-events: none; } .ds-threshold-door { border-color: var(--risk-critical, #a6132f); } .ds-threshold-bike { border-color: var(--risk-warning, #a3300d); } .ds-gauge-fill { width: 100%; height: 100%; background: var(--risk-critical, #a6132f); transform-origin: bottom; transition: transform 200ms cubic-bezier(0, 0, 0.2, 1); } .ds-gauge-callouts { position: relative; height: 160px; min-width: 112px; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 10.5px; font-variant-numeric: tabular-nums; } .ds-callout { position: absolute; left: 0; right: 0; transform: translateY(50%); display: flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; } .ds-callout-door { color: var(--risk-critical, #a6132f); } .ds-callout-bike { color: var(--risk-warning, #a3300d); } .ds-callout-rule { height: 1px; width: 10px; flex-shrink: 0; } .ds-callout-rule-door { background: var(--risk-critical, #a6132f); } .ds-callout-rule-bike { background: var(--risk-warning, #a3300d); } .ds-gauge-readout { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--ink-secondary, #3c4a57); } .ds-readout-swatch { width: 8px; height: 8px; border-radius: 1px; background: var(--risk-critical, #a6132f); flex-shrink: 0; }"
+    },
+    {
+      "name": "Risk Tier Badge",
+      "kind": "chip",
+      "refersTo": "risk-badge-critical",
+      "description": "Four-tier Chivo Mono severity badge encoding Safe, Watch, Bike Risk (20 cm), and Critical (35+ cm) flood thresholds.",
+      "html": "<div class=\"ds-badge-row\"><button type=\"button\" class=\"ds-risk-badge ds-risk-safe\">Safe (&lt;10 cm)</button><button type=\"button\" class=\"ds-risk-badge ds-risk-watch\">Watch (10-19 cm)</button><button type=\"button\" class=\"ds-risk-badge ds-risk-warning\">Bike Risk (20-34 cm)</button><button type=\"button\" class=\"ds-risk-badge ds-risk-critical\">Critical (35+ cm)</button></div>",
+      "css": ".ds-badge-row { display: flex; flex-wrap: wrap; gap: 6px; } .ds-risk-badge { display: inline-flex; align-items: center; border-radius: 2px; border: 1px solid; padding: 2px 8px; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; cursor: pointer; transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-risk-badge:hover { filter: brightness(0.96); } .ds-risk-badge:focus-visible { outline: 2px solid var(--shell-indigo, #102a43); outline-offset: 2px; } .ds-risk-safe { background: var(--risk-safe-bg, #e2f3f0); color: var(--risk-safe, #0b5e57); border-color: var(--risk-safe-border, #86cfc5); } .ds-risk-watch { background: var(--risk-watch-bg, #fcf0da); color: var(--risk-watch, #7c4200); border-color: var(--risk-watch-border, #e5be73); } .ds-risk-warning { background: var(--risk-warning-bg, #fdece5); color: var(--risk-warning, #a3300d); border-color: var(--risk-warning-border, #eba085); } .ds-risk-critical { background: var(--risk-critical-bg, #fbe5e9); color: var(--risk-critical, #a6132f); border-color: var(--risk-critical-border, #e48fa0); }"
+    },
+    {
+      "name": "Corridor Forecast Row",
+      "kind": "card",
+      "refersTo": "corridor-row",
+      "description": "Hairline-ruled corridor table row combining street title, Home tag, tabular onset countdown, probability, and calibrated depth pill.",
+      "html": "<div class=\"ds-corridor-list\"><button type=\"button\" class=\"ds-corridor-row ds-corridor-selected\"><span class=\"ds-corridor-main\"><span class=\"ds-corridor-title\"><span class=\"ds-active-dot\" aria-hidden=\"true\"></span><span>Huynh Tan Phat</span><span class=\"ds-home-pill\">Home</span></span><span class=\"ds-corridor-district\">District 7</span></span><span class=\"ds-corridor-onset ds-onset-now\">Now</span><span class=\"ds-corridor-prob\">94%</span><span class=\"ds-corridor-depth ds-depth-critical\">39 cm</span></button><button type=\"button\" class=\"ds-corridor-row\"><span class=\"ds-corridor-main\"><span class=\"ds-corridor-title\"><span>Nguyen Huu Canh</span></span><span class=\"ds-corridor-district\">Binh Thanh</span></span><span class=\"ds-corridor-onset ds-onset-soon\">+18m</span><span class=\"ds-corridor-prob\">82%</span><span class=\"ds-corridor-depth ds-depth-warning\">28 cm</span></button></div>",
+      "css": ".ds-corridor-list { width: 100%; border-top: 1px solid var(--rule-strong, #9e937f); background: var(--paper-ground, #f5f1e8); font-family: 'Work Sans', ui-sans-serif, system-ui, sans-serif; } .ds-corridor-row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 48px 44px 64px; align-items: center; gap: 8px; padding: 10px 8px; border: none; border-bottom: 1px solid var(--rule-hairline, #d4cbb9); background: transparent; text-align: left; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-corridor-row:hover { background: var(--paper-sheet, #fcfaf5); } .ds-corridor-row:focus-visible { outline: 2px solid var(--shell-indigo, #102a43); outline-offset: -2px; } .ds-corridor-selected { background: rgba(228, 239, 248, 0.65); } .ds-corridor-selected:hover { background: var(--tide-blue-bg, #e4eff8); } .ds-corridor-main { display: flex; flex-direction: column; min-width: 0; } .ds-corridor-title { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-primary, #141c24); } .ds-active-dot { width: 8px; height: 8px; border-radius: 1px; background: var(--shell-indigo, #102a43); flex-shrink: 0; } .ds-home-pill { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 2px; background: var(--shell-indigo, #102a43); color: var(--shell-ink, #f7f4ec); font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; } .ds-corridor-district { font-size: 11px; color: var(--ink-secondary, #3c4a57); margin-top: 2px; } .ds-corridor-onset, .ds-corridor-prob { text-align: right; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-onset-now { font-weight: 600; color: var(--risk-critical, #a6132f); } .ds-onset-soon { font-weight: 500; color: var(--risk-warning, #a3300d); } .ds-corridor-prob { color: var(--ink-secondary, #3c4a57); } .ds-corridor-depth { justify-self: end; min-width: 54px; display: inline-flex; align-items: center; justify-content: flex-end; padding: 2px 6px; border-radius: 2px; border: 1px solid; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-depth-critical { background: var(--risk-critical-bg, #fbe5e9); color: var(--risk-critical, #a6132f); border-color: var(--risk-critical-border, #e48fa0); } .ds-depth-warning { background: var(--risk-warning-bg, #fdece5); color: var(--risk-warning, #a3300d); border-color: var(--risk-warning-border, #eba085); }"
+    },
+    {
+      "name": "Floating Map Control Bar",
+      "kind": "card",
+      "refersTo": "map-hud-strip",
+      "description": "Flat translucent daylight paper HUD overlay containing scenario presets, horizon toggles, summary counts, and D7 Home map focus button.",
+      "html": "<section aria-label=\"Scenario presets and telemetry\" class=\"ds-map-hud\"><div class=\"ds-hud-groups\"><div role=\"group\" aria-label=\"Scenario presets\" class=\"ds-hud-seg\"><button type=\"button\" aria-pressed=\"false\" class=\"ds-hud-seg-btn\">Normal</button><button type=\"button\" aria-pressed=\"true\" class=\"ds-hud-seg-btn ds-hud-seg-active\">Monsoon</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-hud-seg-btn\">Severe</button></div><div role=\"group\" aria-label=\"Horizon\" class=\"ds-hud-seg ds-hud-mono\"><button type=\"button\" aria-pressed=\"false\" class=\"ds-hud-seg-btn\">Now</button><button type=\"button\" aria-pressed=\"true\" class=\"ds-hud-seg-btn ds-hud-seg-active\">+2h</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-hud-seg-btn\">+6h</button></div></div><div class=\"ds-hud-metrics\"><span class=\"ds-hud-metric\">Critical <strong class=\"ds-val-critical\">3/10</strong></span><span class=\"ds-hud-divider\" aria-hidden=\"true\"></span><span class=\"ds-hud-metric\">Bike Risk <strong class=\"ds-val-warning\">6/10</strong></span><span class=\"ds-hud-divider\" aria-hidden=\"true\"></span><button type=\"button\" class=\"ds-home-focus\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg><span>D7 Home</span><strong class=\"ds-val-critical\">39 cm</strong></button></div></section>",
+      "css": ".ds-map-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 6px 10px; border-radius: 3px; border: 1px solid var(--rule-strong, #9e937f); background: rgba(252, 250, 245, 0.95); font-family: 'Work Sans', ui-sans-serif, system-ui, sans-serif; } .ds-hud-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ds-hud-seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 2px; border: 1px solid var(--rule-hairline, #d4cbb9); background: var(--paper-ground, #f5f1e8); } .ds-hud-mono { font-family: 'Chivo Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; } .ds-hud-seg-btn { border: none; background: transparent; color: var(--ink-secondary, #3c4a57); font-family: inherit; font-size: 11.5px; font-weight: 500; line-height: 1; padding: 4px 8px; border-radius: 2px; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-hud-seg-btn:hover { background: var(--paper-recessed, #ebe5d8); color: var(--ink-primary, #141c24); } .ds-hud-seg-btn:focus-visible { outline: 2px solid var(--shell-indigo, #102a43); outline-offset: 1px; } .ds-hud-seg-active { background: var(--shell-indigo, #102a43); color: var(--shell-ink, #f7f4ec); font-weight: 600; } .ds-hud-seg-active:hover { background: var(--shell-indigo, #102a43); color: var(--shell-ink, #f7f4ec); } .ds-hud-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: 'Chivo Mono', ui-monospace, monospace; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-secondary, #3c4a57); } .ds-hud-metric { display: inline-flex; align-items: center; gap: 6px; } .ds-hud-divider { width: 1px; height: 14px; background: var(--rule-hairline, #d4cbb9); } .ds-home-focus { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 2px; border: 1px solid var(--rule-hairline, #d4cbb9); background: var(--paper-ground, #f5f1e8); color: var(--ink-secondary, #3c4a57); font-family: inherit; font-size: 11px; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-home-focus svg { color: var(--shell-indigo, #102a43); } .ds-home-focus:hover { background: var(--paper-recessed, #ebe5d8); } .ds-home-focus:focus-visible { outline: 2px solid var(--shell-indigo, #102a43); outline-offset: 2px; } .ds-val-critical { color: var(--risk-critical, #a6132f); } .ds-val-warning { color: var(--risk-warning, #a3300d); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Saigon Tide Almanac",
+    "overview": "FloodSafe HCMC is designed as a daylight hydrological field almanac rather than a generic SaaS dashboard. A deep river-indigo top navigation bar anchors the three operational workspaces, while warm archival paper surfaces, crisp `1px` structural rules, and tabular monospace instrumentation keep street-level flood depth, motorbike exhaust clearance (`20 cm`), and ground-floor doorway thresholds (`30 cm`) immediately legible on both bright classroom projectors and mobile screens.\n\nSpatial hierarchy flows outward from the interactive Ho Chi Minh City map. Rather than trapping terrain and flood corridors inside padded cards, the edge-to-edge map sits flush beside a docked `460px` inspector sheet divided into flat tonal bands. Generic soft shadows, rounded SaaS pill clutter, and dark-mode glass effects are deliberately absent so color-coded risk tiers and threshold markers remain unmistakable in daylight.",
+    "keyCharacteristics": [
+      "Deep River Indigo (`#102a43`) top datum bar with folder-style active tabs that open directly onto warm almanac paper (`#f5f1e8`).",
+      "Full-viewport desktop split workspace (`calc(100vh - 48px)`) pairing an unobstructed interactive map with a `460px` scrollable inspector rail.",
+      "Flat, zero-shadow panel architecture stratified strictly by tonal paper shifts (`#fcfaf5`, `#f5f1e8`, `#ebe5d8`) and `1px` rules (`#d4cbb9`, `#9e937f`).",
+      "Dual-font operational voice pairing `Work Sans` UI copy with `Chivo Mono` tabular telemetry (`tabular-nums`) for live depth, onset, and tide readouts.",
+      "Calibrated four-tier maritime severity encoding locked to physical HCMC thresholds (`<10 cm` safe, `10-19 cm` watch, `20-34 cm` bike risk, `35+ cm` critical)."
+    ],
+    "rules": [
+      {
+        "name": "The Folio Datum Rule",
+        "section": "colors",
+        "body": "Reserve deep Shell Indigo (`#102a43`) strictly for the `48px` top navigation bar, active segmented toggles, and isolated primary action buttons; never wrap inspector bands or workspace sheets in dark cards."
+      },
+      {
+        "name": "The Multi-Modal Risk Rule",
+        "section": "colors",
+        "body": "Always pair semantic risk colors with explicit centimeter values, threshold labels, or status icons so flood severity stays readable for color-vision-deficient users and under projector washout."
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "section": "typography",
+        "body": "Apply `Chivo Mono` with `font-variant-numeric: tabular-nums` to every centimeter depth, countdown (`+15m`, `Now`), percentage, and coordinate metric so scrubbing forecast sliders never shifts column alignment."
+      },
+      {
+        "name": "The Dual-Voice Pairing Rule",
+        "section": "typography",
+        "body": "Keep corridor titles, driver tags, and resident guidance in `Work Sans` and restrict `Chivo Mono` to quantitative telemetry, risk pills, and calibrated instrument scales."
+      },
+      {
+        "name": "The Map-First Split Rule",
+        "section": "layout",
+        "body": "Never box the city map inside padded grid cards on desktop; dock it full-bleed against the `460px` inspector rail across `calc(100vh - 48px)`."
+      },
+      {
+        "name": "The Flat-Sheet Rule",
+        "section": "elevation",
+        "body": "Inspector bands, corridor rows, and floating HUD bars stay flat (`box-shadow: none`) and separate via `1px` rules and paper contrast; reserve tight indigo-tinted shadows (`<= 12px` blur) exclusively for map zoom controls, map popups, and the transient resident popover."
+      },
+      {
+        "name": "The Architectural Edge Rule",
+        "section": "shapes",
+        "body": "Keep corner radii strictly between `1px` and `4px` across all buttons, badges, inputs, and panels; never introduce pill radii (`9999px`) or soft `>= 8px` SaaS card rounding."
+      },
+      {
+        "name": "The Isolated Action Rule",
+        "section": "components",
+        "body": "Present at most one full-width `#102a43` primary action button per inspector band so high-urgency detour triggers stand out cleanly from hairline-ruled telemetry."
+      }
+    ],
+    "dos": [
+      "Do dock the edge-to-edge HCMC map beside the `460px` almanac rail inside `calc(100vh - 48px)` on desktop (`>= 1024px`).",
+      "Do separate adjacent bands, table rows, and HUD controls using `1px` `#d4cbb9` or `#9e937f` rules and `#fcfaf5` / `#f5f1e8` / `#ebe5d8` paper value steps.",
+      "Do render every depth, tide, rainfall, percentage, and onset countdown in `Chivo Mono` with `tabular-nums`.",
+      "Do anchor flood severity encodings and gauge thresholds directly to `20 cm` motorbike exhaust risk (`#a3300d`) and `30 cm` doorway breach (`#a6132f`).",
+      "Do respect `@media (prefers-reduced-motion: reduce)` by collapsing transitions and animations across gauges, maps, and controls."
+    ],
+    "donts": [
+      "Don't wrap workspace panels or KPI metrics in multi-column SaaS card grids with blurred drop shadows (`box-shadow` > `12px` blur or gray outer glow).",
+      "Don't apply pill radii (`9999px`) or large soft corners (`>= 8px`) to buttons, risk badges, segmented controls, or HUD strips.",
+      "Don't place dark `#102a43` fills on workspace inspector panels or telemetry tables; keep `#102a43` confined to the top datum bar, active toggles, and primary CTA triggers.",
+      "Don't overlap top floating map HUD bars across the `52px` top-right map zoom control corridor.",
+      "Don't encode flood risk by color alone without pairing explicit centimeter figures, risk labels, or icons."
+    ]
+  }
+}

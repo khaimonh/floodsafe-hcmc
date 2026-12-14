@@ -28,6 +28,12 @@ function escapeHtml(text: string): string {
     .replaceAll("'", "&#39;");
 }
 
+function formatOnsetText(minutesToFlood: number | null): string {
+  if (minutesToFlood === null) return "Clear";
+  if (minutesToFlood === 0) return "Now";
+  return `+${minutesToFlood}m`;
+}
+
 export function ForecastMap({
   forecasts,
   selectedStreetId,
@@ -53,8 +59,10 @@ export function ForecastMap({
     const map = L.map(container, {
       center: HCMC_CENTER,
       zoom: DEFAULT_ZOOM,
-      zoomControl: true,
+      zoomControl: false,
     });
+
+    L.control.zoom({ position: "topright" }).addTo(map);
 
     L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
@@ -90,9 +98,16 @@ export function ForecastMap({
     layerGroup.clearLayers();
 
     for (const item of forecasts) {
-      const { street, predictedDepthCm, riskLevel, sensorCurrentCm } = item;
+      const {
+        street,
+        predictedDepthCm,
+        riskLevel,
+        sensorCurrentCm,
+        minutesToFlood,
+      } = item;
       const riskMeta = RISK_META[riskLevel];
       const isSelected = street.id === selectedStreetId;
+      const onsetText = formatOnsetText(minutesToFlood);
 
       const handleSelectFromMap = () => {
         lastMapClickIdRef.current = street.id;
@@ -100,24 +115,71 @@ export function ForecastMap({
       };
 
       const tooltipHtml = `
-        <div style="font-family: var(--font-sans); min-width: 165px;">
-          <div style="font-weight: 600; font-size: 12px; color: #0f172a;">${escapeHtml(street.name)}</div>
-          <div style="font-size: 11px; color: #475569; margin-top: 2px;">${escapeHtml(street.district)}</div>
-          <div style="font-size: 11px; color: #0f172a; margin-top: 4px; font-variant-numeric: tabular-nums;">
-            Predicted: <strong style="color: ${riskMeta.hex};">${predictedDepthCm} cm</strong>
+        <div style="font-family: var(--font-work-sans), system-ui, sans-serif; min-width: 175px; color: #141c24;">
+          <div style="font-weight: 600; font-size: 12px; color: #141c24;">${escapeHtml(street.name)}</div>
+          <div style="font-size: 11px; color: #3c4a57; margin-top: 1px;">${escapeHtml(street.district)}</div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 6px; padding-top: 5px; border-top: 1px solid #d4cbb9; font-family: var(--font-chivo-mono), monospace; font-size: 11px; font-variant-numeric: tabular-nums;">
+            <span>Forecast <strong style="color: ${riskMeta.hex};">${predictedDepthCm} cm</strong></span>
+            <span style="color: #3c4a57;">Onset ${escapeHtml(onsetText)}</span>
           </div>
-          <div style="font-size: 11px; color: #64748b; font-variant-numeric: tabular-nums;">
-            IoT sensor (${escapeHtml(street.sensorId)}): ${sensorCurrentCm} cm
+          <div style="margin-top: 3px; font-family: var(--font-chivo-mono), monospace; font-size: 10.5px; color: #5d6a75; font-variant-numeric: tabular-nums;">
+            ${escapeHtml(street.sensorId)} live ${sensorCurrentCm} cm
           </div>
         </div>
       `;
 
-      // Outer semi-transparent flood corridor polyline
+      // Subtle threshold-calibrated radius rings (10 cm watch / 20 cm warning / 35+ cm critical)
+      if (riskLevel === "critical") {
+        L.circle(street.center, {
+          radius: 380,
+          color: RISK_META.critical.hex,
+          weight: isSelected ? 1.75 : 1.25,
+          opacity: isSelected ? 0.8 : 0.6,
+          fillColor: RISK_META.critical.hex,
+          fillOpacity: isSelected ? 0.14 : 0.09,
+          interactive: false,
+        }).addTo(layerGroup);
+
+        L.circle(street.center, {
+          radius: 220,
+          color: RISK_META.warning.hex,
+          weight: 1,
+          opacity: isSelected ? 0.65 : 0.45,
+          dashArray: "3 3",
+          fillColor: RISK_META.warning.hex,
+          fillOpacity: 0.05,
+          interactive: false,
+        }).addTo(layerGroup);
+      } else if (riskLevel === "warning") {
+        L.circle(street.center, {
+          radius: 240,
+          color: RISK_META.warning.hex,
+          weight: isSelected ? 1.5 : 1.15,
+          opacity: isSelected ? 0.75 : 0.55,
+          dashArray: "4 3",
+          fillColor: RISK_META.warning.hex,
+          fillOpacity: isSelected ? 0.12 : 0.07,
+          interactive: false,
+        }).addTo(layerGroup);
+      } else if (riskLevel === "watch") {
+        L.circle(street.center, {
+          radius: 140,
+          color: RISK_META.watch.hex,
+          weight: 1,
+          opacity: isSelected ? 0.55 : 0.35,
+          dashArray: "2 4",
+          fillColor: RISK_META.watch.hex,
+          fillOpacity: 0.04,
+          interactive: false,
+        }).addTo(layerGroup);
+      }
+
+      // Outer flood corridor wash
       const outerCorridor = L.polyline(street.path, {
         color: riskMeta.hex,
-        weight: 16,
-        opacity: 0.25,
-        lineCap: "round",
+        weight: 14,
+        opacity: isSelected ? 0.28 : 0.2,
+        lineCap: "butt",
         lineJoin: "round",
       });
       outerCorridor.on("click", handleSelectFromMap);
@@ -128,25 +190,25 @@ export function ForecastMap({
       });
       outerCorridor.addTo(layerGroup);
 
-      // Selected street subtle white casing for crisp contrast
+      // Parchment casing on selected corridor for crisp contrast against Topo tiles
       if (isSelected) {
         const casingLine = L.polyline(street.path, {
-          color: "#ffffff",
-          weight: 10,
-          opacity: 0.9,
-          lineCap: "round",
+          color: "#fcfaf5",
+          weight: 9,
+          opacity: 0.95,
+          lineCap: "butt",
           lineJoin: "round",
           interactive: false,
         });
         casingLine.addTo(layerGroup);
       }
 
-      // Crisp inner street line
+      // Inner street corridor line
       const innerCorridor = L.polyline(street.path, {
         color: riskMeta.hex,
-        weight: isSelected ? 7 : 4.5,
-        opacity: 0.92,
-        lineCap: "round",
+        weight: isSelected ? 5.5 : 4,
+        opacity: 0.95,
+        lineCap: "butt",
         lineJoin: "round",
       });
       innerCorridor.on("click", handleSelectFromMap);
@@ -157,41 +219,46 @@ export function ForecastMap({
       });
       innerCorridor.addTo(layerGroup);
 
-      // Clickable IoT water-level sensor pill
-      const pillBorderWidth = isSelected ? "2.5px" : "2px";
-      const pillShadow = isSelected
-        ? `0 0 0 3px ${riskMeta.hex}33, 0 4px 12px rgba(15, 23, 42, 0.22)`
-        : "0 2px 6px rgba(15, 23, 42, 0.16)";
+      // Sharp 2px-radius paper/indigo IoT sensor tag
+      const tagBackground = isSelected ? "#102a43" : "#fcfaf5";
+      const tagInk = isSelected ? "#f7f4ec" : "#141c24";
+      const tagBorder = isSelected ? "#102a43" : riskMeta.hex;
+      const tagShadow = isSelected
+        ? "0 0 0 2px #fcfaf5, 0 3px 8px rgba(16, 42, 67, 0.28)"
+        : "0 1px 4px rgba(16, 42, 67, 0.16)";
+      const swatchOutline = isSelected ? "border: 1px solid #f7f4ec;" : "";
 
       const sensorIcon = L.divIcon({
         className: "floodsafe-sensor-marker",
-        iconSize: [74, 26],
-        iconAnchor: [37, 13],
+        iconSize: [72, 24],
+        iconAnchor: [36, 12],
         html: `
           <div style="
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
-            width: 74px;
-            height: 26px;
-            border-radius: 9999px;
-            background: #ffffff;
-            border: ${pillBorderWidth} solid ${riskMeta.hex};
-            box-shadow: ${pillShadow};
-            font-family: var(--font-sans);
+            width: 72px;
+            height: 24px;
+            border-radius: 2px;
+            background: ${tagBackground};
+            border: 1px solid ${tagBorder};
+            box-shadow: ${tagShadow};
+            font-family: var(--font-chivo-mono), ui-monospace, monospace;
             font-size: 11px;
-            font-weight: 700;
-            color: #0f172a;
+            font-weight: 600;
+            color: ${tagInk};
             font-variant-numeric: tabular-nums;
             cursor: pointer;
             white-space: nowrap;
+            box-sizing: border-box;
           ">
             <span style="
               width: 7px;
               height: 7px;
-              border-radius: 9999px;
+              border-radius: 1px;
               background: ${riskMeta.hex};
+              ${swatchOutline}
               flex-shrink: 0;
             "></span>
             <span>${predictedDepthCm} cm</span>
@@ -213,35 +280,36 @@ export function ForecastMap({
       sensorMarker.addTo(layerGroup);
     }
 
-    // Ground-floor Home pin positioned cleanly above the D7 sensor pill
+    // Ground-floor Home marker positioned cleanly above the D7 sensor tag
     const homeIcon = L.divIcon({
       className: "floodsafe-home-marker",
-      iconSize: [96, 26],
-      iconAnchor: [48, 44],
+      iconSize: [88, 24],
+      iconAnchor: [44, 42],
       html: `
         <div style="
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 5px;
-          width: 96px;
-          height: 26px;
-          border-radius: 9999px;
-          background: #0b4f8c;
-          border: 2px solid #ffffff;
-          box-shadow: 0 4px 12px rgba(11, 79, 140, 0.35);
-          font-family: var(--font-sans);
+          width: 88px;
+          height: 24px;
+          border-radius: 2px;
+          background: #102a43;
+          border: 1.5px solid #fcfaf5;
+          box-shadow: 0 2px 8px rgba(16, 42, 67, 0.28);
+          font-family: var(--font-work-sans), system-ui, sans-serif;
           font-size: 11px;
           font-weight: 600;
-          color: #ffffff;
+          color: #f7f4ec;
           cursor: pointer;
           white-space: nowrap;
+          box-sizing: border-box;
         ">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
             <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
           </svg>
-          <span>Home: D7</span>
+          <span>D7 Home</span>
         </div>
       `,
     });
@@ -257,11 +325,11 @@ export function ForecastMap({
       onSelectStreetRef.current(RESIDENT_PROFILE.homeStreetId);
     });
     homeMarker.bindTooltip(
-      `<div style="font-family: var(--font-sans); font-size: 11px;">
-        <div style="font-weight: 600; color: #0f172a;">${escapeHtml(RESIDENT_PROFILE.name)} (${escapeHtml(RESIDENT_PROFILE.homeLabel)})</div>
-        <div style="color: #475569; margin-top: 2px;">${escapeHtml(RESIDENT_PROFILE.homeAddress)}</div>
+      `<div style="font-family: var(--font-work-sans), system-ui, sans-serif; font-size: 11px; color: #141c24;">
+        <div style="font-weight: 600;">${escapeHtml(RESIDENT_PROFILE.name)} (${escapeHtml(RESIDENT_PROFILE.homeLabel)})</div>
+        <div style="color: #3c4a57; margin-top: 2px;">${escapeHtml(RESIDENT_PROFILE.homeAddress)}</div>
       </div>`,
-      { direction: "top", offset: [0, -46] }
+      { direction: "top", offset: [0, -44] }
     );
     homeMarker.addTo(layerGroup);
   }, [forecasts, selectedStreetId]);
@@ -288,9 +356,13 @@ export function ForecastMap({
     const target = forecasts.find((f) => f.street.id === selectedStreetId);
     if (!target) return;
 
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     map.panTo(target.street.center, {
-      animate: true,
-      duration: 0.45,
+      animate: !prefersReducedMotion,
+      duration: prefersReducedMotion ? 0 : 0.45,
     });
   }, [selectedStreetId, focusPanTrigger, forecasts]);
 

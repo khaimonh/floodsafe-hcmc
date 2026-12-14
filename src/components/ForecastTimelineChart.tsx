@@ -17,13 +17,14 @@ export interface ForecastTimelineChartProps {
 }
 
 const VALID_HORIZONS = new Set<number>([0, 1, 2, 3, 6]);
+const VISIBLE_X_TICKS = new Set<number>([0, 1, 2, 3, 6, 9, 12]);
 
-const SVG_WIDTH = 760;
-const SVG_HEIGHT = 276;
-const MARGIN = { top: 26, right: 52, bottom: 32, left: 46 };
+const SVG_WIDTH = 412;
+const SVG_HEIGHT = 216;
+const MARGIN = { top: 24, right: 36, bottom: 24, left: 30 };
 const PLOT_W = SVG_WIDTH - MARGIN.left - MARGIN.right;
 const PLOT_H = SVG_HEIGHT - MARGIN.top - MARGIN.bottom;
-const X_PAD = 20;
+const X_PAD = 12;
 
 const TIDE_MIN_M = 0.6;
 const TIDE_MAX_M = 2.0;
@@ -91,6 +92,12 @@ export function ForecastTimelineChart({
     return Math.min(80, Math.max(50, Math.ceil((maxSeriesDepth + 6) / 10) * 10));
   }, [series]);
 
+  const peakStreetDepth = useMemo(
+    () => Math.max(...series.map((pt) => pt.homeDepthCm)),
+    [series]
+  );
+  const depthCurveColor = peakStreetDepth >= 35 ? "#a6132f" : "#a3300d";
+
   const xForIndex = (index: number) =>
     MARGIN.left + X_PAD + (index / 12) * (PLOT_W - X_PAD * 2);
 
@@ -147,66 +154,75 @@ export function ForecastTimelineChart({
   const inspectRisk = RISK_META[classifyRisk(inspectPoint.homeDepthCm)];
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-            12-Hour Flood Timeline ({selectedStreetName})
-          </h3>
-          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-            Hover or tab across hours to inspect predicted depth (cm), rainfall (mm/h), and river tide (m).
-          </p>
-        </div>
+    <div className="bg-[var(--paper-sheet)] border border-[var(--rule-hairline)] rounded-[3px] p-3 space-y-2.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
+          12-Hour Flood &amp; Tide Forecast ({selectedStreetName})
+        </h3>
 
-        {/* Clean legend with explicit units */}
-        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-[var(--text-secondary)]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#be123c]" aria-hidden="true" />
-            <span>Street depth (cm)</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--ink-secondary)]">
+          <span className="inline-flex items-center gap-1">
+            <span
+              className="h-2 w-2 rounded-[1px]"
+              style={{ backgroundColor: depthCurveColor }}
+              aria-hidden="true"
+            />
+            <span>Depth</span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-4 border-t-2 border-dotted border-[#94a3b8]" aria-hidden="true" />
-            <span>City peak (cm)</span>
+          <span className="inline-flex items-center gap-1">
+            <span
+              className="w-3 border-t border-dotted border-[var(--rule-strong)]"
+              aria-hidden="true"
+            />
+            <span>City peak</span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-4 border-t-2 border-dashed border-[#476b8c]" aria-hidden="true" />
-            <span>Saigon tide (m)</span>
+          <span className="inline-flex items-center gap-1">
+            <span
+              className="w-3 border-t-2 border-dashed border-[#16598f]"
+              aria-hidden="true"
+            />
+            <span>Tide</span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#93c5fd]" aria-hidden="true" />
-            <span>Rainfall (mm/h)</span>
+          <span className="inline-flex items-center gap-1">
+            <span
+              className="h-2 w-2 rounded-[1px] bg-[#9bc0df]"
+              aria-hidden="true"
+            />
+            <span>Rain</span>
           </span>
         </div>
       </div>
 
-      {/* Live readout strip above SVG */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--bg-subtle)] px-3 py-2 text-xs tabular-nums">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold text-[var(--brand-primary)]">
+      {/* Live readout row separated by hairline rules */}
+      <div className="flex flex-wrap items-center justify-between gap-2 py-1.5 border-y border-[var(--rule-hairline)] bg-[var(--paper-ground)]/60 px-2 font-mono text-[11px] tabular-nums">
+        <div className="flex items-center gap-2">
+          <span className="font-semibold text-[var(--shell-indigo)]">
             {inspectPoint.label}
-            {hoveredHour === null ? " (Active Horizon)" : ""}
+            {hoveredHour === null ? " Active" : ""}
           </span>
-          <span className={`inline-flex items-center rounded-md px-2 py-0.5 font-semibold ${inspectRisk.bgClass} ${inspectRisk.textClass}`}>
+          <span
+            className={`inline-flex items-center rounded-[2px] border px-1.5 py-0.5 font-semibold ${inspectRisk.bgClass} ${inspectRisk.textClass} ${inspectRisk.borderClass}`}
+          >
             {inspectPoint.homeDepthCm} cm
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[var(--ink-secondary)]">
           <span>
-            City peak:{" "}
-            <strong className="font-semibold text-[var(--text-primary)]">
+            Peak{" "}
+            <strong className="font-semibold text-[var(--ink-primary)]">
               {inspectPoint.cityPeakDepthCm} cm
             </strong>
           </span>
           <span>
-            Rain:{" "}
-            <strong className="font-semibold text-[var(--text-primary)]">
+            Rain{" "}
+            <strong className="font-semibold text-[var(--ink-primary)]">
               {inspectPoint.rainfallMmHr} mm/h
             </strong>
           </span>
           <span>
-            Tide:{" "}
-            <strong className="font-semibold text-[var(--text-primary)]">
+            Tide{" "}
+            <strong className="font-semibold text-[#16598f]">
               {inspectPoint.tideMeters.toFixed(2)} m
             </strong>
           </span>
@@ -214,22 +230,28 @@ export function ForecastTimelineChart({
       </div>
 
       <div
-        className="w-full overflow-x-auto"
+        className="w-full"
         role="region"
         aria-label={`12-hour flood depth forecast chart for ${selectedStreetName}`}
       >
         <svg
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-          className="w-full min-w-[540px] h-auto block select-none"
+          className="w-full h-auto block select-none"
         >
           <defs>
-            <linearGradient id="floodDepthAreaGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#be123c" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#be123c" stopOpacity="0.01" />
+            <linearGradient
+              id="floodDepthAreaForecast"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+              <stop offset="0%" stopColor={depthCurveColor} stopOpacity="0.16" />
+              <stop offset="100%" stopColor={depthCurveColor} stopOpacity="0.01" />
             </linearGradient>
           </defs>
 
-          {/* Horizontal depth gridlines & left Y-axis labels */}
+          {/* Horizontal depth gridlines & left Y-axis ticks */}
           {depthTicks.map((tick) => {
             const y = yForDepth(tick);
             return (
@@ -239,16 +261,19 @@ export function ForecastTimelineChart({
                   y1={y}
                   x2={MARGIN.left + PLOT_W}
                   y2={y}
-                  stroke={tick === 0 ? "#cbd5e1" : "#e2e8f0"}
-                  strokeWidth={tick === 0 ? 1.2 : 1}
+                  stroke={tick === 0 ? "#9e937f" : "#d4cbb9"}
+                  strokeWidth={tick === 0 ? 1.1 : 0.75}
                 />
                 <text
-                  x={MARGIN.left - 8}
-                  y={y + 4}
+                  x={MARGIN.left - 6}
+                  y={y + 3}
                   textAnchor="end"
-                  fontSize="11"
-                  fill="#64748b"
-                  style={{ fontVariantNumeric: "tabular-nums" }}
+                  fontSize="10"
+                  fill="#475569"
+                  style={{
+                    fontFamily: "var(--font-chivo-mono), monospace",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
                 >
                   {tick}
                 </text>
@@ -256,14 +281,14 @@ export function ForecastTimelineChart({
             );
           })}
 
-          {/* Left Y-axis unit label */}
           <text
-            x={MARGIN.left - 8}
-            y={MARGIN.top - 10}
+            x={MARGIN.left - 6}
+            y={MARGIN.top - 9}
             textAnchor="end"
-            fontSize="10.5"
+            fontSize="9.5"
             fontWeight="600"
-            fill="#475569"
+            fill="#3c4a57"
+            style={{ fontFamily: "var(--font-chivo-mono), monospace" }}
           >
             cm
           </text>
@@ -274,156 +299,171 @@ export function ForecastTimelineChart({
             return (
               <text
                 key={`tide-tick-${tide}`}
-                x={MARGIN.left + PLOT_W + 8}
-                y={y + 4}
+                x={MARGIN.left + PLOT_W + 6}
+                y={y + 3}
                 textAnchor="start"
-                fontSize="11"
-                fill="#476b8c"
-                style={{ fontVariantNumeric: "tabular-nums" }}
+                fontSize="10"
+                fill="#16598f"
+                style={{
+                  fontFamily: "var(--font-chivo-mono), monospace",
+                  fontVariantNumeric: "tabular-nums",
+                }}
               >
                 {tide.toFixed(1)}
               </text>
             );
           })}
           <text
-            x={MARGIN.left + PLOT_W + 8}
-            y={MARGIN.top - 10}
+            x={MARGIN.left + PLOT_W + 6}
+            y={MARGIN.top - 9}
             textAnchor="start"
-            fontSize="10.5"
+            fontSize="9.5"
             fontWeight="600"
-            fill="#476b8c"
+            fill="#16598f"
+            style={{ fontFamily: "var(--font-chivo-mono), monospace" }}
           >
             m tide
           </text>
 
-          {/* Active horizon vertical highlight band */}
+          {/* Active horizon column highlight */}
           <rect
-            x={activeHorizonX - 15}
+            x={activeHorizonX - 10}
             y={MARGIN.top}
-            width={30}
+            width={20}
             height={PLOT_H}
-            rx={6}
-            fill="#0b4f8c"
-            fillOpacity={0.08}
+            fill="#102a43"
+            fillOpacity={0.06}
           />
           <line
             x1={activeHorizonX}
             y1={MARGIN.top}
             x2={activeHorizonX}
             y2={bottomY}
-            stroke="#0b4f8c"
-            strokeWidth={1.5}
+            stroke="#102a43"
+            strokeWidth={1.25}
             strokeDasharray="3 3"
           />
-          <g transform={`translate(${activeHorizonX}, ${MARGIN.top - 18})`}>
+          <g transform={`translate(${activeHorizonX}, ${MARGIN.top - 19})`}>
             <rect
-              x={-22}
+              x={-16}
               y={0}
-              width={44}
-              height={16}
-              rx={8}
-              fill="#0b4f8c"
+              width={32}
+              height={15}
+              rx={2}
+              fill="#102a43"
             />
             <text
               x={0}
-              y={11.5}
+              y={10.5}
               textAnchor="middle"
-              fontSize="10"
+              fontSize="9"
               fontWeight="600"
-              fill="#ffffff"
+              fill="#f7f4ec"
+              style={{
+                fontFamily: "var(--font-chivo-mono), monospace",
+                fontVariantNumeric: "tabular-nums",
+              }}
             >
               {series[params.horizonHours]?.label ?? "+2h"}
             </text>
           </g>
 
-          {/* Subtle rainfall vertical bars in background */}
+          {/* Rainfall bars */}
           {series.map((pt, idx) => {
             const x = xForIndex(idx);
             const barH = Math.max(
               2,
               (Math.min(RAIN_SCALE_MAX, pt.rainfallMmHr) / RAIN_SCALE_MAX) *
-                (PLOT_H * 0.5)
+                (PLOT_H * 0.48)
             );
             const barY = bottomY - barH;
             const isHighlighted = idx === inspectIndex;
             return (
               <rect
                 key={`rain-${pt.hourOffset}`}
-                x={x - 10}
+                x={x - 7}
                 y={barY}
-                width={20}
+                width={14}
                 height={barH}
-                rx={3}
-                fill="#60a5fa"
-                fillOpacity={isHighlighted ? 0.42 : 0.24}
+                rx={1}
+                fill="#9bc0df"
+                fillOpacity={isHighlighted ? 0.9 : 0.55}
               />
             );
           })}
 
-          {/* 20 cm bike exhaust limit dashed threshold */}
+          {/* 20 cm bike datum line */}
           <line
             x1={MARGIN.left}
             y1={bikeLimitY}
             x2={MARGIN.left + PLOT_W}
             y2={bikeLimitY}
-            stroke="#c2410c"
-            strokeWidth={1.4}
-            strokeDasharray="5 4"
+            stroke="#a3300d"
+            strokeWidth={1.25}
+            strokeDasharray="4 3"
           />
           <rect
-            x={MARGIN.left + 6}
-            y={bikeLimitY + 3}
-            width={142}
-            height={16}
-            rx={4}
-            fill="#ffffff"
-            fillOpacity={0.9}
+            x={MARGIN.left + 4}
+            y={bikeLimitY + 2}
+            width={74}
+            height={14}
+            rx={2}
+            fill="#fcfaf5"
+            fillOpacity={0.95}
           />
           <text
-            x={MARGIN.left + 10}
-            y={bikeLimitY + 14.5}
-            fontSize="10.5"
+            x={MARGIN.left + 7}
+            y={bikeLimitY + 12}
+            fontSize="9.5"
             fontWeight="600"
-            fill="#c2410c"
+            fill="#a3300d"
+            style={{
+              fontFamily: "var(--font-chivo-mono), monospace",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            20 cm bike exhaust limit
+            20 cm bike
           </text>
 
-          {/* 30 cm ground-floor entry dashed threshold */}
+          {/* 30 cm doorway datum line */}
           <line
             x1={MARGIN.left}
             y1={homeEntryY}
             x2={MARGIN.left + PLOT_W}
             y2={homeEntryY}
-            stroke="#be123c"
-            strokeWidth={1.4}
-            strokeDasharray="5 4"
+            stroke="#a6132f"
+            strokeWidth={1.25}
+            strokeDasharray="4 3"
           />
           <rect
-            x={MARGIN.left + 6}
-            y={homeEntryY - 19}
-            width={150}
-            height={16}
-            rx={4}
-            fill="#ffffff"
-            fillOpacity={0.9}
+            x={MARGIN.left + 4}
+            y={homeEntryY - 16}
+            width={92}
+            height={14}
+            rx={2}
+            fill="#fcfaf5"
+            fillOpacity={0.95}
           />
           <text
-            x={MARGIN.left + 10}
-            y={homeEntryY - 7.5}
-            fontSize="10.5"
+            x={MARGIN.left + 7}
+            y={homeEntryY - 5.5}
+            fontSize="9.5"
             fontWeight="600"
-            fill="#be123c"
+            fill="#a6132f"
+            style={{
+              fontFamily: "var(--font-chivo-mono), monospace",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            30 cm ground-floor entry
+            30 cm doorway
           </text>
 
           {/* Faint city peak depth curve */}
           <path
             d={cityPeakPath}
             fill="none"
-            stroke="#94a3b8"
-            strokeWidth={1.75}
+            stroke="#9e937f"
+            strokeWidth={1.4}
             strokeDasharray="2 3"
           />
 
@@ -431,20 +471,20 @@ export function ForecastTimelineChart({
           <path
             d={tidePath}
             fill="none"
-            stroke="#476b8c"
-            strokeWidth={2}
-            strokeDasharray="5 4"
+            stroke="#16598f"
+            strokeWidth={1.85}
+            strokeDasharray="4 3"
           />
 
-          {/* Selected street depth area + bold curve */}
+          {/* Selected street depth area and curve */}
           {streetAreaPath ? (
-            <path d={streetAreaPath} fill="url(#floodDepthAreaGradient)" />
+            <path d={streetAreaPath} fill="url(#floodDepthAreaForecast)" />
           ) : null}
           <path
             d={streetPath}
             fill="none"
-            stroke="#be123c"
-            strokeWidth={2.75}
+            stroke={depthCurveColor}
+            strokeWidth={2.4}
             strokeLinecap="round"
           />
 
@@ -455,68 +495,68 @@ export function ForecastTimelineChart({
               y1={MARGIN.top}
               x2={xForIndex(hoveredHour)}
               y2={bottomY}
-              stroke="#64748b"
+              stroke="#5d6a75"
               strokeWidth={1}
               strokeDasharray="2 2"
             />
           ) : null}
 
-          {/* Data point nodes & X-axis labels */}
+          {/* Data nodes and X-axis tick labels */}
           {series.map((pt, idx) => {
             const x = xForIndex(idx);
             const yDepth = yForDepth(pt.homeDepthCm);
             const yTide = yForTide(pt.tideMeters);
             const ptRisk = RISK_META[classifyRisk(pt.homeDepthCm)];
             const isInspected = idx === inspectIndex;
+            const isActiveHorizon = pt.hourOffset === params.horizonHours;
             const isSelectableHorizon = VALID_HORIZONS.has(pt.hourOffset);
+            const showTickLabel = VISIBLE_X_TICKS.has(pt.hourOffset);
 
             return (
               <g key={`pt-${pt.hourOffset}`}>
-                <text
-                  x={x}
-                  y={SVG_HEIGHT - 10}
-                  textAnchor="middle"
-                  fontSize="11"
-                  fontWeight={
-                    pt.hourOffset === params.horizonHours || isInspected
-                      ? "700"
-                      : "500"
-                  }
-                  fill={
-                    pt.hourOffset === params.horizonHours
-                      ? "#0b4f8c"
-                      : "#64748b"
-                  }
-                >
-                  {pt.label}
-                </text>
+                {showTickLabel ? (
+                  <text
+                    x={x}
+                    y={SVG_HEIGHT - 7}
+                    textAnchor="middle"
+                    fontSize="8.8"
+                    fontWeight={isActiveHorizon || isInspected ? "700" : "500"}
+                    fill={isActiveHorizon ? "#102a43" : "#5d6a75"}
+                    style={{
+                      fontFamily: "var(--font-chivo-mono), monospace",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {pt.label}
+                  </text>
+                ) : null}
 
                 {isInspected ? (
                   <circle
                     cx={x}
                     cy={yTide}
-                    r={3.5}
-                    fill="#476b8c"
-                    stroke="#ffffff"
-                    strokeWidth={1.5}
+                    r={3}
+                    fill="#16598f"
+                    stroke="#fcfaf5"
+                    strokeWidth={1.25}
                   />
                 ) : null}
 
                 <circle
                   cx={x}
                   cy={yDepth}
-                  r={isInspected ? 5.5 : 3.2}
+                  r={isInspected ? 4.5 : 2.6}
                   fill={ptRisk.hex}
-                  stroke="#ffffff"
-                  strokeWidth={isInspected ? 2 : 1.5}
+                  stroke="#fcfaf5"
+                  strokeWidth={isInspected ? 1.5 : 1}
                 />
 
                 {/* Interactive column hit area */}
                 <rect
-                  x={x - 24}
+                  x={x - 13}
                   y={MARGIN.top}
-                  width={48}
-                  height={PLOT_H + 22}
+                  width={26}
+                  height={PLOT_H + 18}
                   fill="transparent"
                   className={
                     isSelectableHorizon && onSelectHorizon

@@ -85,10 +85,10 @@ const HCMC_BASEMAP_STYLE: maplibregl.StyleSpecification = {
   ],
 };
 
-const PILL_SELECTED_CLASS =
-  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0f172a] text-white shadow-lg ring-2 ring-white cursor-pointer whitespace-nowrap select-none transition-colors duration-150";
-const PILL_DEFAULT_CLASS =
-  "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/95 text-[#0f172a] shadow-md hover:bg-white cursor-pointer whitespace-nowrap select-none transition-colors duration-150";
+const PIN_SELECTED_CLASS =
+  "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[11px] font-semibold bg-[#102a43] text-[#f7f4ec] border border-[#f7f4ec] shadow-sm cursor-pointer whitespace-nowrap select-none transition-colors duration-150";
+const PIN_DEFAULT_CLASS =
+  "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[11px] font-medium bg-[#fcfaf5]/95 text-[#141c24] border border-[#9e937f] shadow-sm hover:bg-[#fcfaf5] hover:border-[#102a43] cursor-pointer whitespace-nowrap select-none transition-colors duration-150";
 
 function isWebGL2Supported(): boolean {
   if (typeof window === "undefined" || typeof document === "undefined") {
@@ -108,7 +108,7 @@ function isWebGL2Supported(): boolean {
   }
 }
 
-function updateMarkerPill(
+function updateMarkerPin(
   entry: MarkerEntry,
   street: HcmcStreetHotspot,
   metric: HotspotMetric,
@@ -118,7 +118,7 @@ function updateMarkerPill(
   const stat = getHotspotMetricValue(street, metric, season);
   const riskHex = RISK_META[stat.riskLevel].hex;
 
-  entry.button.className = isSelected ? PILL_SELECTED_CLASS : PILL_DEFAULT_CLASS;
+  entry.button.className = isSelected ? PIN_SELECTED_CLASS : PIN_DEFAULT_CLASS;
   entry.wrapper.style.zIndex = isSelected ? "20" : "1";
   entry.button.setAttribute("aria-pressed", isSelected ? "true" : "false");
   entry.button.setAttribute(
@@ -127,9 +127,12 @@ function updateMarkerPill(
   );
 
   entry.dot.style.backgroundColor = riskHex;
+  entry.dot.style.outline = isSelected
+    ? "1px solid rgba(247, 244, 236, 0.45)"
+    : "none";
   entry.nameSpan.textContent = street.shortName;
   entry.valueSpan.textContent = stat.formatted;
-  entry.valueSpan.style.color = isSelected ? "#e2e8f0" : riskHex;
+  entry.valueSpan.style.color = isSelected ? "#f7f4ec" : riskHex;
 }
 
 function WebGLFallbackView({
@@ -166,19 +169,19 @@ function WebGLFallbackView({
   }, []);
 
   return (
-    <div className="relative h-full w-full bg-[#eef3f8] flex flex-col justify-between pt-12 px-4 pb-4 overflow-hidden">
-      <div className="rounded-xl bg-white/95 shadow-sm p-3 flex items-start gap-2.5 z-10 max-w-xl">
+    <div className="relative h-full w-full bg-[#f5f1e8] flex flex-col justify-between pt-24 sm:pt-20 px-3 pb-24 sm:pb-20 overflow-hidden">
+      <div className="rounded-[3px] bg-[#fcfaf5] border border-[#9e937f] px-3 py-2 flex items-start gap-2 z-10 max-w-lg">
         <AlertTriangle
           className="h-4 w-4 text-[var(--risk-warning)] shrink-0 mt-0.5"
           aria-hidden="true"
         />
-        <div className="text-xs leading-relaxed">
-          <p className="font-semibold text-[var(--text-primary)]">
-            2D schematic fallback active (WebGL2 unavailable)
+        <div className="text-xs leading-snug">
+          <p className="font-semibold text-[#102a43]">
+            2D schematic survey fallback active (WebGL2 unavailable)
           </p>
-          <p className="text-[var(--text-secondary)] mt-0.5">
+          <p className="text-[#3c4a57] mt-0.5">
             {errorDetail ??
-              "This browser or device disabled hardware WebGL2 acceleration. Click any corridor or elevated bar below to inspect HCMC flood hotspots."}
+              "Hardware WebGL2 acceleration is disabled on this device. Select any corridor bar below to inspect HCMC flood hotspots."}
           </p>
         </div>
       </div>
@@ -191,7 +194,7 @@ function WebGLFallbackView({
       >
         <defs>
           <pattern
-            id="hcmc-grid"
+            id="hcmc-survey-grid"
             width="38"
             height="38"
             patternUnits="userSpaceOnUse"
@@ -199,39 +202,41 @@ function WebGLFallbackView({
             <path
               d="M 38 0 L 0 0 0 38"
               fill="none"
-              stroke="#dbe4ee"
-              strokeWidth="1"
+              stroke="#d4cbb9"
+              strokeWidth="0.9"
             />
           </pattern>
         </defs>
         <rect
           width={projection.width}
           height={projection.height}
-          rx="14"
-          fill="#f8fafc"
+          rx="3"
+          fill="#fcfaf5"
+          stroke="#d4cbb9"
+          strokeWidth="1"
         />
         <rect
           width={projection.width}
           height={projection.height}
-          rx="14"
-          fill="url(#hcmc-grid)"
+          rx="3"
+          fill="url(#hcmc-survey-grid)"
         />
 
-        {/* Stylized Saigon River bend for spatial orientation */}
+        {/* Saigon River bend reference */}
         <path
           d="M 590 25 C 625 110, 610 175, 555 215 C 495 255, 520 315, 595 360 C 640 390, 665 420, 680 455"
           fill="none"
-          stroke="#bfdbfe"
-          strokeWidth="18"
+          stroke="#9bc0df"
+          strokeWidth="16"
           strokeLinecap="round"
         />
         <text
           x="595"
           y="235"
-          fill="#3b82f6"
+          fill="#16598f"
           fontSize="11"
           fontWeight="600"
-          opacity="0.8"
+          opacity="0.9"
         >
           Saigon River
         </text>
@@ -256,31 +261,30 @@ function WebGLFallbackView({
                 points={points}
                 fill="none"
                 stroke={color}
-                strokeWidth={isSelected ? 8 : 5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                strokeWidth={isSelected ? 7 : 4.5}
+                strokeLinecap="square"
+                strokeLinejoin="miter"
                 opacity={isSelected ? 0.95 : 0.65}
               />
-              {/* Pseudo-3D isometric pillar bar */}
               <rect
                 x={cx - (isSelected ? 9 : 7)}
                 y={cy - barHeight}
                 width={isSelected ? 18 : 14}
                 height={barHeight}
-                rx="4"
+                rx="2"
                 fill={color}
-                stroke={isSelected ? "#0f172a" : "#ffffff"}
-                strokeWidth={isSelected ? 2 : 1.5}
+                stroke={isSelected ? "#102a43" : "#fcfaf5"}
+                strokeWidth={isSelected ? 2 : 1.25}
               />
               <g transform={`translate(${cx}, ${cy - barHeight - 8})`}>
                 <rect
-                  x="-54"
+                  x="-64"
                   y="-16"
-                  width="108"
+                  width="128"
                   height="20"
-                  rx="10"
-                  fill={isSelected ? "#0f172a" : "#ffffff"}
-                  stroke={isSelected ? "#0f172a" : "#cbd5e1"}
+                  rx="2"
+                  fill={isSelected ? "#102a43" : "#fcfaf5"}
+                  stroke={isSelected ? "#102a43" : "#9e937f"}
                   strokeWidth="1"
                 />
                 <text
@@ -289,9 +293,15 @@ function WebGLFallbackView({
                   textAnchor="middle"
                   fontSize="10"
                   fontWeight={isSelected ? "700" : "600"}
-                  fill={isSelected ? "#ffffff" : "#0f172a"}
+                  fill={isSelected ? "#f7f4ec" : "#141c24"}
                 >
-                  {street.shortName} ({stat.formatted})
+                  {street.shortName}{" "}
+                  <tspan
+                    fontFamily="var(--font-chivo-mono), ui-monospace, monospace"
+                    fill={isSelected ? "#f7f4ec" : color}
+                  >
+                    {stat.formatted}
+                  </tspan>
                 </text>
               </g>
             </g>
@@ -299,9 +309,9 @@ function WebGLFallbackView({
         })}
       </svg>
 
-      <div className="flex items-center justify-end text-[11px] text-[var(--text-secondary)]">
+      <div className="flex items-center justify-end text-[11px] font-mono text-[#5d6a75]">
         <span className="inline-flex items-center gap-1.5">
-          <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+          <Compass className="h-3.5 w-3.5 text-[#102a43]" aria-hidden="true" />
           Relative elevation schematic
         </span>
       </div>
@@ -335,7 +345,7 @@ export function Hotspot3DMap({
       : "WebGL2 context could not be initialized on this browser.";
   });
 
-  // Refs to avoid stale closures in MapLibre event handlers and async load callback
+  // Refs avoid stale closures inside MapLibre event handlers and async load callback
   const metricRef = useRef(metric);
   const seasonRef = useRef(season);
   const selectedStreetIdRef = useRef(selectedStreetId);
@@ -412,9 +422,7 @@ export function Hotspot3DMap({
 
     let lastClickOriginalEvent: MouseEvent | null = null;
 
-    const handleLayerClick = (
-      event: maplibregl.MapLayerMouseEvent
-    ) => {
+    const handleLayerClick = (event: maplibregl.MapLayerMouseEvent) => {
       if (
         event.originalEvent &&
         event.originalEvent === lastClickOriginalEvent
@@ -488,15 +496,19 @@ export function Hotspot3DMap({
         },
       });
 
-      // Bind pillars first so overlapping pillar clicks win over corridor ribbons
+      // Bind pillars before corridors so overlapping pillar clicks win
       mapInstance.on("click", "hotspot-pillars-layer", handleLayerClick);
       mapInstance.on("click", "hotspot-corridors-layer", handleLayerClick);
       mapInstance.on("mouseenter", "hotspot-pillars-layer", setPointerCursor);
       mapInstance.on("mouseleave", "hotspot-pillars-layer", clearPointerCursor);
       mapInstance.on("mouseenter", "hotspot-corridors-layer", setPointerCursor);
-      mapInstance.on("mouseleave", "hotspot-corridors-layer", clearPointerCursor);
+      mapInstance.on(
+        "mouseleave",
+        "hotspot-corridors-layer",
+        clearPointerCursor
+      );
 
-      // Build clickable HTML Marker pills (avoids symbol layers which fail without glyphs)
+      // HTML survey pins replace glyph-dependent symbol layers
       for (const street of HCMC_STREETS) {
         const wrapper = document.createElement("div");
 
@@ -504,11 +516,11 @@ export function Hotspot3DMap({
         button.type = "button";
 
         const dot = document.createElement("span");
-        dot.className = "h-2 w-2 rounded-full shrink-0";
+        dot.className = "h-2 w-2 rounded-[1px] shrink-0";
 
         const nameSpan = document.createElement("span");
         const valueSpan = document.createElement("span");
-        valueSpan.className = "font-semibold tabular-nums";
+        valueSpan.className = "font-mono font-semibold tabular-nums";
 
         button.appendChild(dot);
         button.appendChild(nameSpan);
@@ -536,7 +548,7 @@ export function Hotspot3DMap({
           nameSpan,
           valueSpan,
         };
-        updateMarkerPill(
+        updateMarkerPin(
           entry,
           street,
           currentMetric,
@@ -550,11 +562,7 @@ export function Hotspot3DMap({
     });
 
     mapInstance.on("pitchend", (event) => {
-      if (
-        event.originalEvent &&
-        mapInstance &&
-        onPitchSyncRef.current
-      ) {
+      if (event.originalEvent && mapInstance && onPitchSyncRef.current) {
         onPitchSyncRef.current(Math.round(mapInstance.getPitch()));
       }
     });
@@ -579,7 +587,6 @@ export function Hotspot3DMap({
     };
   }, [webglError]);
 
-  // Sync GeoJSON sources & Marker pills when metric, season, or selection changes
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !isLoadedRef.current) return;
@@ -597,7 +604,7 @@ export function Hotspot3DMap({
     for (const street of HCMC_STREETS) {
       const entry = markersRef.current.get(street.id);
       if (entry) {
-        updateMarkerPill(
+        updateMarkerPin(
           entry,
           street,
           metric,
@@ -608,7 +615,6 @@ export function Hotspot3DMap({
     }
   }, [metric, season, selectedStreetId]);
 
-  // Sync camera preset flyTo
   useEffect(() => {
     const map = mapRef.current;
     const presetChanged = prevPresetIdRef.current !== cameraPreset.id;
@@ -619,16 +625,18 @@ export function Hotspot3DMap({
     if (!map || (!presetChanged && !triggerChanged)) return;
 
     const desiredPitch = Math.min(68, Math.max(0, pitchDegRef.current));
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     map.flyTo({
       center: cameraPreset.centerLngLat,
       zoom: cameraPreset.zoom,
       pitch: desiredPitch,
       bearing: cameraPreset.bearing,
-      duration: 750,
+      duration: reducedMotion ? 0 : 750,
     });
   }, [cameraPreset, cameraTrigger]);
 
-  // Sync direct street selection flyTo (from ranked hotspots list)
   useEffect(() => {
     const map = mapRef.current;
     const trigger = streetFlyTarget?.trigger ?? 0;
@@ -637,16 +645,18 @@ export function Hotspot3DMap({
 
     if (!map) return;
 
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     map.flyTo({
       center: streetFlyTarget.centerLngLat,
       zoom: streetFlyTarget.zoom,
       pitch: Math.max(48, Math.min(68, pitchDegRef.current)),
       bearing: map.getBearing(),
-      duration: 750,
+      duration: reducedMotion ? 0 : 750,
     });
   }, [streetFlyTarget]);
 
-  // Sync 3D Tilt range slider
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -655,16 +665,18 @@ export function Hotspot3DMap({
     }
   }, [pitchDeg]);
 
-  // Sync Rotate View quick button
   useEffect(() => {
     const map = mapRef.current;
     if (rotateTrigger === prevRotateTriggerRef.current) return;
     prevRotateTriggerRef.current = rotateTrigger;
     if (!map) return;
 
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     map.easeTo({
       bearing: map.getBearing() + 45,
-      duration: 500,
+      duration: reducedMotion ? 0 : 500,
     });
   }, [rotateTrigger]);
 
@@ -683,7 +695,7 @@ export function Hotspot3DMap({
   return (
     <div
       ref={containerRef}
-      className="h-full w-full relative bg-[#e8eef4]"
+      className="h-full w-full relative isolate z-0 bg-[var(--paper-recessed)]"
       aria-label="Interactive 3D flood hotspot map of Ho Chi Minh City"
     />
   );

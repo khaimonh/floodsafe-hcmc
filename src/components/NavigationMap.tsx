@@ -36,6 +36,15 @@ interface StreetConditionSnapshot {
   riskLevel: RiskLevel;
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 function getStreetSnapshot(
   street: HcmcStreetHotspot,
   condition: FloodCondition
@@ -59,12 +68,15 @@ function getStreetSnapshot(
   };
 }
 
-function getZoneStrokeColor(riskLevel: RiskLevel, condition: FloodCondition): string {
-  if (condition === "dry") return "#64748b";
-  if (riskLevel === "critical") return "#be123c";
-  if (riskLevel === "warning") return "#c2410c";
-  if (riskLevel === "watch") return "#b45309";
-  return "#0f766e";
+function getZoneStrokeColor(
+  riskLevel: RiskLevel,
+  condition: FloodCondition
+): string {
+  if (condition === "dry") return "#475569";
+  if (riskLevel === "critical") return "#a6132f";
+  if (riskLevel === "warning") return "#a3300d";
+  if (riskLevel === "watch") return "#7c4200";
+  return "#0b5e57";
 }
 
 function createPinBadgeIcon(
@@ -72,12 +84,13 @@ function createPinBadgeIcon(
   bgHex: string,
   title: string
 ): L.DivIcon {
+  const safeTitle = escapeHtml(title);
   return L.divIcon({
     className: "",
-    iconSize: [34, 34],
-    iconAnchor: [17, 17],
-    popupAnchor: [0, -18],
-    html: `<div title="${title}" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9999px;background:${bgHex};color:#ffffff;border:2.5px solid #ffffff;box-shadow:0 4px 12px rgba(15,23,42,0.28);font-family:var(--font-sans),system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:-0.01em;">${letter}</div>`,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    popupAnchor: [0, -16],
+    html: `<div title="${safeTitle}" style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:2px;background:${bgHex};color:#fcfaf5;border:2px solid #fcfaf5;box-shadow:0 2px 6px rgba(16,42,67,0.28);font-family:var(--font-mono),monospace;font-size:13px;font-weight:700;letter-spacing:-0.01em;">${letter}</div>`,
   });
 }
 
@@ -87,38 +100,41 @@ function createParkingPinIcon(
   isShuttleHub: boolean
 ): L.DivIcon {
   const active = isHighlighted || isShuttleHub;
-  const bg = active ? "#0b4f8c" : "#ffffff";
-  const border = active ? "#083d6e" : "#94a3b8";
-  const badgeBg = active ? "#ffffff" : "#0b4f8c";
-  const badgeColor = active ? "#0b4f8c" : "#ffffff";
-  const textColor = active ? "#ffffff" : "#0f172a";
-  const slotColor = active ? "#dbeafe" : "#475569";
+  const bg = active ? "#102a43" : "#fcfaf5";
+  const border = active ? "#fcfaf5" : "#102a43";
+  const badgeBg = active ? "#fcfaf5" : "#102a43";
+  const badgeColor = active ? "#102a43" : "#fcfaf5";
+  const elevColor = active ? "#fcfaf5" : "#141c24";
+  const slotColor = active ? "#a6bbd0" : "#0b5e57";
+  const dividerColor = active ? "#244b6e" : "#d4cbb9";
 
   return L.divIcon({
     className: "",
-    iconSize: [96, 28],
-    iconAnchor: [48, 14],
-    popupAnchor: [0, -16],
-    html: `<div style="display:flex;justify-content:center;align-items:center;width:96px;height:28px;">
-      <div style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px 3px 4px;border-radius:9999px;background:${bg};border:1.5px solid ${border};box-shadow:0 3px 10px rgba(15,23,42,0.18);white-space:nowrap;font-family:var(--font-sans),system-ui,sans-serif;cursor:pointer;">
-        <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:9999px;background:${badgeBg};color:${badgeColor};font-size:11px;font-weight:700;line-height:1;">P</span>
-        <span style="font-size:11px;font-weight:700;color:${textColor};font-variant-numeric:tabular-nums;">+${lot.elevationAboveStreetM.toFixed(1)}m</span>
-        <span style="font-size:10px;font-weight:600;color:${slotColor};font-variant-numeric:tabular-nums;">${lot.availableSlots}</span>
+    iconSize: [112, 26],
+    iconAnchor: [56, 13],
+    popupAnchor: [0, -15],
+    html: `<div style="display:flex;justify-content:center;align-items:center;width:112px;height:26px;">
+      <div style="display:inline-flex;align-items:center;gap:5px;padding:2px 6px 2px 3px;border-radius:2px;background:${bg};border:1.5px solid ${border};box-shadow:0 2px 6px rgba(16,42,67,0.22);white-space:nowrap;cursor:pointer;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:2px;background:${badgeBg};color:${badgeColor};font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;line-height:1;">P</span>
+        <span style="font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;color:${elevColor};font-variant-numeric:tabular-nums;">+${lot.elevationAboveStreetM.toFixed(1)}m</span>
+        <span style="display:inline-block;width:1px;height:11px;background:${dividerColor};"></span>
+        <span style="font-family:var(--font-mono),monospace;font-size:10.5px;font-weight:600;color:${slotColor};font-variant-numeric:tabular-nums;">${lot.availableSlots}</span>
       </div>
     </div>`,
   });
 }
 
-function createCalloutPillIcon(label: string, bgHex: string): L.DivIcon {
+function createCalloutTagIcon(label: string, bgHex: string): L.DivIcon {
+  const safeLabel = escapeHtml(label);
   return L.divIcon({
     className: "",
-    iconSize: [190, 26],
-    iconAnchor: [95, 34],
-    popupAnchor: [0, -34],
-    html: `<div style="display:flex;justify-content:center;align-items:center;width:190px;height:26px;">
-      <div style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:9999px;background:${bgHex};color:#ffffff;border:1.5px solid #ffffff;box-shadow:0 4px 12px rgba(15,23,42,0.24);white-space:nowrap;font-family:var(--font-sans),system-ui,sans-serif;font-size:11px;font-weight:700;">
-        <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:9999px;background:rgba(255,255,255,0.22);font-size:10px;font-weight:800;">!</span>
-        <span>${label}</span>
+    iconSize: [210, 26],
+    iconAnchor: [105, 32],
+    popupAnchor: [0, -32],
+    html: `<div style="display:flex;justify-content:center;align-items:center;width:210px;height:26px;">
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 8px 3px 5px;border-radius:2px;background:${bgHex};color:#fcfaf5;border:1.5px solid #fcfaf5;box-shadow:0 2px 8px rgba(16,42,67,0.26);white-space:nowrap;font-family:var(--font-sans),system-ui,sans-serif;font-size:11px;font-weight:600;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:2px;background:#fcfaf5;color:${bgHex};font-family:var(--font-mono),monospace;font-size:10px;font-weight:700;line-height:1;">!</span>
+        <span style="font-variant-numeric:tabular-nums;">${safeLabel}</span>
       </div>
     </div>`,
   });
@@ -178,7 +194,7 @@ export function NavigationMap({
     layerGroupRef.current = layerGroup;
 
     const resizeObserver = new ResizeObserver(() => {
-      map.invalidateSize();
+      map.invalidateSize({ pan: false });
     });
     resizeObserver.observe(container);
 
@@ -191,7 +207,6 @@ export function NavigationMap({
     };
   }, []);
 
-  // Render flood zones, routes, parking markers, and origin/destination pins
   useEffect(() => {
     const map = mapRef.current;
     const group = layerGroupRef.current;
@@ -223,29 +238,28 @@ export function NavigationMap({
           ? 0.06
           : floodCondition === "active"
             ? snapshot.riskLevel === "critical"
-              ? 0.22
-              : 0.16
+              ? 0.24
+              : 0.17
             : snapshot.riskLevel === "critical"
-              ? 0.3
-              : 0.22;
+              ? 0.32
+              : 0.24;
 
-      const popupHtml = `<div style="min-width:190px;font-family:var(--font-sans),system-ui,sans-serif;">
-        <div style="font-weight:700;font-size:13px;color:#0f172a;">${street.name}</div>
-        <div style="font-size:11.5px;color:#475569;margin-top:2px;">${street.district}, Elevation ${street.elevationM.toFixed(2)} m</div>
-        <div style="margin-top:8px;padding:6px 8px;border-radius:8px;background:#f4f7fa;font-size:12px;">
+      const popupHtml = `<div style="min-width:196px;font-family:var(--font-sans),system-ui,sans-serif;">
+        <div style="font-weight:700;font-size:13px;color:#141c24;">${escapeHtml(street.name)}</div>
+        <div style="font-size:11.5px;color:#3c4a57;margin-top:2px;">${escapeHtml(street.district)}, Elevation ${street.elevationM.toFixed(2)} m</div>
+        <div style="margin-top:8px;padding:6px 8px;border-radius:2px;border:1px solid #d4cbb9;background:#ebe5d8;font-size:12px;">
           <div style="display:flex;justify-content:space-between;gap:8px;">
-            <span style="color:#475569;">Estimated depth</span>
-            <strong style="color:${strokeColor};font-variant-numeric:tabular-nums;">${snapshot.depthCm} cm</strong>
+            <span style="color:#3c4a57;">Estimated depth</span>
+            <strong style="font-family:var(--font-mono),monospace;color:${strokeColor};font-variant-numeric:tabular-nums;">${snapshot.depthCm} cm</strong>
           </div>
           <div style="display:flex;justify-content:space-between;gap:8px;margin-top:3px;">
-            <span style="color:#475569;">Status</span>
-            <span style="font-weight:600;color:#0f172a;">${floodCondition === "dry" ? "Dry baseline" : RISK_META[snapshot.riskLevel].label}</span>
+            <span style="color:#3c4a57;">Status</span>
+            <span style="font-weight:600;color:#141c24;">${floodCondition === "dry" ? "Dry baseline" : escapeHtml(RISK_META[snapshot.riskLevel].label)}</span>
           </div>
         </div>
-        <div style="font-size:11px;color:#64748b;margin-top:6px;">Sensor ${street.sensorId}, ${street.commuteDelayRange}</div>
+        <div style="font-family:var(--font-mono),monospace;font-size:11px;color:#3c4a57;margin-top:6px;">Sensor ${escapeHtml(street.sensorId)}, ${escapeHtml(street.commuteDelayRange)}</div>
       </div>`;
 
-      // Street segment flood ribbon
       L.polyline(street.path, {
         color: strokeColor,
         weight:
@@ -260,30 +274,29 @@ export function NavigationMap({
               : isAvoided
                 ? 12
                 : 9,
-        opacity: floodCondition === "dry" ? (isAvoided ? 0.65 : 0.32) : 0.55,
+        opacity: floodCondition === "dry" ? (isAvoided ? 0.65 : 0.32) : 0.56,
         dashArray: floodCondition === "dry" ? "4 5" : undefined,
-        lineCap: "round",
+        lineCap: "butt",
       })
         .bindPopup(popupHtml)
         .addTo(group);
 
-      // Scaled flood pocket polygon/circle
       L.circle(street.center, {
         radius: isAvoided ? baseRadius + 65 : baseRadius,
-        color: isAvoided ? "#be123c" : strokeColor,
+        color: isAvoided ? "#a6132f" : strokeColor,
         weight: isAvoided ? 2.5 : floodCondition === "dry" ? 1 : 1.5,
         dashArray: floodCondition === "dry" || isAvoided ? "5 4" : undefined,
         fillColor: strokeColor,
-        fillOpacity: isAvoided ? Math.max(fillOpacity, 0.24) : fillOpacity,
+        fillOpacity: isAvoided ? Math.max(fillOpacity, 0.25) : fillOpacity,
       })
         .bindPopup(popupHtml)
         .addTo(group);
 
       if (isAvoided) {
         L.marker(street.center, {
-          icon: createCalloutPillIcon(
+          icon: createCalloutTagIcon(
             `Avoiding ${street.shortName} (${snapshot.depthCm} cm)`,
-            "#be123c"
+            "#a6132f"
           ),
           zIndexOffset: 500,
         })
@@ -292,21 +305,21 @@ export function NavigationMap({
       }
     }
 
-    // 2. Direct risky route polyline
+    // 2. Direct route polyline (#a6132f dashed crimson when flooded)
     const directOption = preset.options.direct;
     const isDirectSelected = selectedRouteId === "direct";
     const directColor =
       floodCondition === "dry"
         ? isDirectSelected
-          ? "#0f766e"
-          : "#64748b"
-        : "#be123c";
+          ? "#0b5e57"
+          : "#475569"
+        : "#a6132f";
 
     if (isDirectSelected) {
       L.polyline(directOption.coordinates, {
-        color: "#ffffff",
+        color: "#fcfaf5",
         weight: 10,
-        opacity: 0.9,
+        opacity: 0.94,
         lineCap: "round",
         lineJoin: "round",
       }).addTo(group);
@@ -315,7 +328,7 @@ export function NavigationMap({
     const directLine = L.polyline(directOption.coordinates, {
       color: directColor,
       weight: isDirectSelected ? 6 : 3.5,
-      opacity: isDirectSelected ? 0.95 : 0.42,
+      opacity: isDirectSelected ? 0.96 : 0.5,
       dashArray: floodCondition === "dry" ? undefined : "8 8",
       lineCap: "round",
       lineJoin: "round",
@@ -327,24 +340,24 @@ export function NavigationMap({
       { sticky: true }
     );
 
-    // 3. Park + Shuttle route polylines (motorbike leg in amber, shuttle leg in civic blue)
+    // 3. Park + Shuttle route polylines (#7c4200 dry bike leg, #16598f shuttle leg)
     const shuttleOption = preset.options.shuttle;
     const isShuttleSelected = selectedRouteId === "shuttle";
 
     if (isShuttleSelected) {
       L.polyline(shuttleOption.coordinates, {
-        color: "#ffffff",
+        color: "#fcfaf5",
         weight: 10,
-        opacity: 0.92,
+        opacity: 0.94,
         lineCap: "round",
         lineJoin: "round",
       }).addTo(group);
 
       if (shuttleOption.shuttleLegCoordinates) {
         L.polyline(shuttleOption.shuttleLegCoordinates, {
-          color: "#ffffff",
+          color: "#fcfaf5",
           weight: 10,
-          opacity: 0.92,
+          opacity: 0.94,
           lineCap: "round",
           lineJoin: "round",
         }).addTo(group);
@@ -352,9 +365,9 @@ export function NavigationMap({
     }
 
     const shuttleBikeLine = L.polyline(shuttleOption.coordinates, {
-      color: "#b45309",
+      color: "#7c4200",
       weight: isShuttleSelected ? 6 : 3,
-      opacity: isShuttleSelected ? 0.96 : 0.34,
+      opacity: isShuttleSelected ? 0.96 : 0.36,
       lineCap: "round",
       lineJoin: "round",
     }).addTo(group);
@@ -365,9 +378,9 @@ export function NavigationMap({
 
     if (shuttleOption.shuttleLegCoordinates) {
       const shuttleBusLine = L.polyline(shuttleOption.shuttleLegCoordinates, {
-        color: "#0b4f8c",
+        color: "#16598f",
         weight: isShuttleSelected ? 6 : 3,
-        opacity: isShuttleSelected ? 0.96 : 0.34,
+        opacity: isShuttleSelected ? 0.96 : 0.36,
         dashArray: isShuttleSelected ? "10 6" : "4 6",
         lineCap: "round",
         lineJoin: "round",
@@ -379,81 +392,79 @@ export function NavigationMap({
       );
     }
 
-    // 4. AI Flood-Safe route (or secondary detour when floodReported is true)
+    // 4. AI Flood-Safe route (#0b5e57 solid with #fcfaf5 casing) or secondary detour (#16598f)
     const safeOption = preset.options.safe;
     const isSafeSelected = selectedRouteId === "safe";
 
     if (floodReported) {
-      // Draw original safe path dimly dashed
       const oldSafeLine = L.polyline(safeOption.coordinates, {
-        color: "#0f766e",
+        color: "#0b5e57",
         weight: 3.5,
         opacity: 0.45,
         dashArray: "6 8",
         lineCap: "round",
       }).addTo(group);
-      oldSafeLine.bindTooltip("Original AI route (bypassed due to crowd report)", {
-        sticky: true,
-      });
+      oldSafeLine.bindTooltip(
+        "Original AI route (bypassed due to crowd report)",
+        {
+          sticky: true,
+        }
+      );
 
-      // Draw bold live detour in civic blue
       L.polyline(preset.secondaryDetour.coordinates, {
-        color: "#ffffff",
+        color: "#fcfaf5",
         weight: isSafeSelected ? 11 : 8,
-        opacity: 0.92,
+        opacity: 0.94,
         lineCap: "round",
         lineJoin: "round",
       }).addTo(group);
 
       const detourLine = L.polyline(preset.secondaryDetour.coordinates, {
-        color: "#0b4f8c",
+        color: "#16598f",
         weight: isSafeSelected ? 6.5 : 4,
-        opacity: isSafeSelected ? 0.98 : 0.65,
+        opacity: isSafeSelected ? 0.98 : 0.68,
         lineCap: "round",
         lineJoin: "round",
       }).addTo(group);
       detourLine.on("click", () => onSelectRouteRef.current("safe"));
       detourLine.bindTooltip(preset.secondaryDetour.title, { sticky: true });
 
-      // User-reported flood hazard circle + pin
-      const reportPopup = `<div style="min-width:200px;font-family:var(--font-sans),system-ui,sans-serif;">
-        <div style="font-weight:700;font-size:13px;color:#be123c;">Crowd-Reported Flood Hazard</div>
-        <div style="font-size:12px;color:#0f172a;margin-top:3px;font-weight:600;">${preset.secondaryDetour.reportedStreetName}</div>
-        <div style="font-size:12px;color:#475569;margin-top:4px;">28 cm ponding reported by resident. AI automatically activated ${preset.secondaryDetour.title} (+${preset.secondaryDetour.addedMinutes} min).</div>
+      const reportPopup = `<div style="min-width:205px;font-family:var(--font-sans),system-ui,sans-serif;">
+        <div style="font-weight:700;font-size:13px;color:#a6132f;">Crowd-Reported Flood Hazard</div>
+        <div style="font-size:12px;color:#141c24;margin-top:3px;font-weight:600;">${escapeHtml(preset.secondaryDetour.reportedStreetName)}</div>
+        <div style="font-size:12px;color:#3c4a57;margin-top:4px;line-height:1.45;">28 cm ponding reported by resident. AI automatically activated ${escapeHtml(preset.secondaryDetour.title)} (+${preset.secondaryDetour.addedMinutes} min).</div>
       </div>`;
 
       L.circle(preset.secondaryDetour.reportedPoint, {
         radius: 210,
-        color: "#be123c",
+        color: "#a6132f",
         weight: 2,
         dashArray: "5 4",
-        fillColor: "#be123c",
+        fillColor: "#a6132f",
         fillOpacity: 0.24,
       })
         .bindPopup(reportPopup)
         .addTo(group);
 
       L.marker(preset.secondaryDetour.reportedPoint, {
-        icon: createCalloutPillIcon("28 cm ponding reported", "#be123c"),
+        icon: createCalloutTagIcon("28 cm ponding reported", "#a6132f"),
         zIndexOffset: 650,
       })
         .bindPopup(reportPopup)
         .addTo(group);
     } else {
-      if (isSafeSelected) {
-        L.polyline(safeOption.coordinates, {
-          color: "#ffffff",
-          weight: 10.5,
-          opacity: 0.94,
-          lineCap: "round",
-          lineJoin: "round",
-        }).addTo(group);
-      }
+      L.polyline(safeOption.coordinates, {
+        color: "#fcfaf5",
+        weight: isSafeSelected ? 10.5 : 7,
+        opacity: isSafeSelected ? 0.95 : 0.72,
+        lineCap: "round",
+        lineJoin: "round",
+      }).addTo(group);
 
       const safeLine = L.polyline(safeOption.coordinates, {
-        color: "#0f766e",
+        color: "#0b5e57",
         weight: isSafeSelected ? 6 : 3.5,
-        opacity: isSafeSelected ? 0.98 : 0.55,
+        opacity: isSafeSelected ? 0.98 : 0.62,
         lineCap: "round",
         lineJoin: "round",
       }).addTo(group);
@@ -464,7 +475,7 @@ export function NavigationMap({
       );
     }
 
-    // 5. Clickable Elevated Safe Motorbike Parking pins
+    // 5. Clickable Elevated Safe Motorbike Parking tags
     const activeShuttleLotId =
       selectedRouteId === "shuttle" ? preset.options.shuttle.parkingLotId : null;
 
@@ -477,24 +488,24 @@ export function NavigationMap({
         zIndexOffset: isHighlighted || isShuttleHub ? 450 : 250,
       });
 
-      const popupHtml = `<div style="min-width:210px;font-family:var(--font-sans),system-ui,sans-serif;">
-        <div style="font-weight:700;font-size:13px;color:#0f172a;">${lot.name}</div>
-        <div style="font-size:11.5px;color:#475569;margin-top:2px;">${lot.district}, ${lot.nearCorridor}</div>
-        <div style="margin-top:8px;padding:7px 8px;border-radius:8px;background:#f4f7fa;font-size:12px;">
+      const popupHtml = `<div style="min-width:215px;font-family:var(--font-sans),system-ui,sans-serif;">
+        <div style="font-weight:700;font-size:13px;color:#141c24;">${escapeHtml(lot.name)}</div>
+        <div style="font-size:11.5px;color:#3c4a57;margin-top:2px;">${escapeHtml(lot.district)}, ${escapeHtml(lot.nearCorridor)}</div>
+        <div style="margin-top:8px;padding:7px 8px;border-radius:2px;border:1px solid #d4cbb9;background:#ebe5d8;font-size:12px;">
           <div style="display:flex;justify-content:space-between;gap:8px;">
-            <span style="color:#475569;">Elevation</span>
-            <strong style="color:#0b4f8c;font-variant-numeric:tabular-nums;">+${lot.elevationAboveStreetM.toFixed(1)} m above street</strong>
+            <span style="color:#3c4a57;">Elevation</span>
+            <strong style="font-family:var(--font-mono),monospace;color:#16598f;font-variant-numeric:tabular-nums;">+${lot.elevationAboveStreetM.toFixed(1)} m above street</strong>
           </div>
           <div style="display:flex;justify-content:space-between;gap:8px;margin-top:3px;">
-            <span style="color:#475569;">Availability</span>
-            <strong style="color:#0f766e;font-variant-numeric:tabular-nums;">${lot.availableSlots} / ${lot.totalSlots} slots open</strong>
+            <span style="color:#3c4a57;">Availability</span>
+            <strong style="font-family:var(--font-mono),monospace;color:#0b5e57;font-variant-numeric:tabular-nums;">${lot.availableSlots} / ${lot.totalSlots} slots open</strong>
           </div>
           <div style="display:flex;justify-content:space-between;gap:8px;margin-top:3px;">
-            <span style="color:#475569;">Rate</span>
-            <span style="font-weight:600;color:#0f172a;">${lot.rateVnd}</span>
+            <span style="color:#3c4a57;">Rate</span>
+            <span style="font-family:var(--font-mono),monospace;font-weight:600;color:#141c24;">${escapeHtml(lot.rateVnd)}</span>
           </div>
         </div>
-        <div style="font-size:11px;color:#0f766e;font-weight:600;margin-top:6px;">${lot.covered ? "Covered upper bike deck" : "Elevated open deck"}${isShuttleHub ? ", Shuttle transfer hub" : ""}</div>
+        <div style="font-size:11px;color:#0b5e57;font-weight:600;margin-top:6px;">${lot.covered ? "Covered upper bike deck" : "Elevated open deck"}${isShuttleHub ? ", Shuttle transfer hub" : ""}</div>
       </div>`;
 
       marker.bindPopup(popupHtml);
@@ -516,22 +527,26 @@ export function NavigationMap({
       }
     }
 
-    // 6. Origin (A) and Destination (B) pins
+    // 6. Origin (A) in #102a43 and Destination (B) in #0b5e57
     L.marker(preset.originCoords, {
-      icon: createPinBadgeIcon("A", "#0f766e", preset.originLabel),
+      icon: createPinBadgeIcon("A", "#102a43", preset.originLabel),
       zIndexOffset: 600,
     })
+      .bindTooltip(`Origin A: ${preset.originLabel}`, { direction: "top" })
       .bindPopup(
-        `<div style="font-family:var(--font-sans),system-ui,sans-serif;font-size:12.5px;"><strong style="color:#0f766e;">Origin (A)</strong><div style="margin-top:2px;color:#0f172a;font-weight:600;">${preset.originLabel}</div></div>`
+        `<div style="font-family:var(--font-sans),system-ui,sans-serif;font-size:12.5px;"><strong style="color:#102a43;">Origin (A)</strong><div style="margin-top:2px;color:#141c24;font-weight:600;">${escapeHtml(preset.originLabel)}</div></div>`
       )
       .addTo(group);
 
     L.marker(preset.destinationCoords, {
-      icon: createPinBadgeIcon("B", "#0f172a", preset.destinationLabel),
+      icon: createPinBadgeIcon("B", "#0b5e57", preset.destinationLabel),
       zIndexOffset: 600,
     })
+      .bindTooltip(`Destination B: ${preset.destinationLabel}`, {
+        direction: "top",
+      })
       .bindPopup(
-        `<div style="font-family:var(--font-sans),system-ui,sans-serif;font-size:12.5px;"><strong style="color:#0b4f8c;">Destination (B)</strong><div style="margin-top:2px;color:#0f172a;font-weight:600;">${preset.destinationLabel}</div></div>`
+        `<div style="font-family:var(--font-sans),system-ui,sans-serif;font-size:12.5px;"><strong style="color:#0b5e57;">Destination (B)</strong><div style="margin-top:2px;color:#141c24;font-weight:600;">${escapeHtml(preset.destinationLabel)}</div></div>`
       )
       .addTo(group);
 
@@ -566,11 +581,19 @@ export function NavigationMap({
     if (parkingFocusSeq === lastFocusSeqRef.current) return;
 
     lastFocusSeqRef.current = parkingFocusSeq;
-    const lot = SAFE_PARKING_LOTS.find((item) => item.id === selectedParkingLotId);
+    const lot = SAFE_PARKING_LOTS.find(
+      (item) => item.id === selectedParkingLotId
+    );
     if (!lot) return;
 
     openLotPopupIdRef.current = lot.id;
-    map.panTo(lot.coords, { animate: true, duration: 0.5 });
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    map.panTo(lot.coords, {
+      animate: !reducedMotion,
+      duration: reducedMotion ? 0 : 0.5,
+    });
     const marker = parkingMarkersRef.current.get(lot.id);
     if (marker) {
       marker.openPopup();
@@ -581,7 +604,7 @@ export function NavigationMap({
     <div
       ref={containerRef}
       aria-label="HCMC flood-aware navigation map"
-      className="h-full w-full min-h-[420px] lg:min-h-[540px]"
+      className="h-full w-full min-h-[420px] lg:min-h-0"
     />
   );
 }

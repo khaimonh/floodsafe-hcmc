@@ -10,20 +10,14 @@ export const metadata: Metadata = {
 
 function NavigationPageFallback() {
   return (
-    <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-5 py-4 sm:py-5 flex-1 flex flex-col lg:flex-row gap-4">
-      <div className="w-full lg:w-[440px] shrink-0 space-y-3.5">
-        <div className="h-[340px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] animate-pulse" />
-        <div className="h-[110px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] animate-pulse" />
-        <div className="h-[170px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] animate-pulse" />
-        <div className="h-[170px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] animate-pulse" />
+    <div className="flex-1 flex flex-col lg:h-[calc(100vh-48px)] lg:grid lg:grid-cols-[460px_minmax(0,1fr)] lg:overflow-hidden bg-[var(--paper-ground)]">
+      <div className="border-b lg:border-b-0 lg:border-r border-[var(--rule-strong)] bg-[var(--paper-ground)] p-4 space-y-4">
+        <div className="h-[220px] rounded-[3px] border border-[var(--rule-hairline)] bg-[var(--paper-sheet)] animate-pulse" />
+        <div className="h-[340px] rounded-[3px] border border-[var(--rule-hairline)] bg-[var(--paper-sheet)] animate-pulse" />
+        <div className="h-[110px] rounded-[3px] border border-[var(--rule-hairline)] bg-[var(--paper-recessed)] animate-pulse" />
+        <div className="h-[210px] rounded-[3px] border border-[var(--rule-hairline)] bg-[var(--paper-sheet)] animate-pulse" />
       </div>
-      <div className="flex-1 min-w-0 space-y-3.5">
-        <div className="h-[580px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] animate-pulse" />
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
-          <div className="h-[240px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] animate-pulse" />
-          <div className="h-[240px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] animate-pulse" />
-        </div>
-      </div>
+      <div className="h-[420px] sm:h-[480px] lg:h-full w-full bg-[var(--paper-recessed)] animate-pulse" />
     </div>
   );
 }
