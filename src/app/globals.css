@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f4f7fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f7;
+  --border-subtle: #d8e1eb;
+  --border-strong: #b8c7d9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --brand-primary: #0b4f8c;
+  --brand-primary-hover: #083d6e;
+  --brand-tint: #e8f1fa;
+
+  --risk-safe: #0f766e;
+  --risk-safe-bg: #e6f7f5;
+  --risk-safe-border: #99e2d8;
+
+  --risk-watch: #b45309;
+  --risk-watch-bg: #fef6e4;
+  --risk-watch-border: #f7d794;
+
+  --risk-warning: #c2410c;
+  --risk-warning-bg: #fff1e6;
+  --risk-warning-border: #fdba8c;
+
+  --risk-critical: #be123c;
+  --risk-critical-bg: #ffe8ee;
+  --risk-critical-border: #fda4b8;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--brand-tint);
+  color: var(--brand-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom range inputs for forecast & 3D tilt controls */
+input[type="range"].civic-slider {
+  accent-color: var(--brand-primary);
+  cursor: pointer;
+}
+
+/* Clean light-mode overrides for Leaflet */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #e8eef4;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  color: var(--text-primary);
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+  border: 1px solid var(--border-subtle);
+}
+
+.leaflet-control-zoom a {
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+  background-color: var(--bg-surface) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--bg-subtle) !important;
+}
+
+/* Clean light-mode overrides for MapLibre GL */
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: var(--bg-subtle) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 11px !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  color: var(--text-secondary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
